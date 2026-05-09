@@ -1,0 +1,20 @@
+---
+import { products } from "../data/products";
+import ProductCard from "./ProductCard.astro";
+---
+
+<section id="productos" class="py-16 px-6 max-w-6xl mx-auto">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8" id="product-container">
+    {
+      products.map(product => (
+        <div class="product-item" data-category={product.category.toLowerCase()}>
+          <ProductCard product={product}/>
+        </div>
+      ))
+    }
+  </div>
+  
+  <div id="no-products" class="hidden text-center py-20 text-gray-500">
+    No se encontraron productos en esta categoría.
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  product: {
+    name: string;
+    image: string;
+    description: string[];
+    category: string;
+  };
+}
+
+const { product } = Astro.props;
+---
+
+<div class="bg-white rounded-lg border border-petal hover:border-blush shadow p-4 text-center hover:shadow-lg transition">
+  <!-- <img
+  src={product.image}
+  alt={product.name}
+  class="w-full rounded-md mb-3"
+  /> -->
+
+  <span class="text-[10px] uppercase tracking-widest text-accent font-bold mb-2 block">
+    {product.category}
+  </span>
+
+  <h3 class="font-semibold text-lg mb-1">
+    {product.name}
+  </h3>
+
+  <ul class="text-sm text-gray-600 mb-3 space-y-1">
+    {product.description.map((item: string) => (
+      <li>• {item}</li>
+    ))}
+  </ul>
+
+
+</div>

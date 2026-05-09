@@ -1,0 +1,21 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Categories from "../components/Categories.astro";
+import ProductGrid from "../components/ProductGrid.astro";
+---
+
+<MainLayout>
+
+  <!-- CATEGORIES -->
+  <section class="sticky top-0 z-20 bg-seashell border-b border-[#f1d7cf]">
+    <div class="max-w-6xl mx-auto px-6">
+      <Categories />
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="py-16 max-w-6xl mx-auto px-6">
+    <ProductGrid />
+  </section>
+
+</MainLayout>

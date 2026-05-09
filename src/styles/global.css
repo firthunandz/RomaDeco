@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #ffb5a7;
+  --color-almond: #fcd5ce;
+  --color-seashell: #f8edeb;
+  --color-petal: #f9dcc4;
+  --color-peach: #fec89a;
+
+  --color-text: #3a2e2b;
+  --color-text-soft: #6b5b57;
+
+  --color-accent: #e5988b;
+}
+
+:root {
+  /* Paleta principal */
+  --powder-blush: #ffb5a7;
+  --almond-silk: #fcd5ce;
+  --seashell: #f8edeb;
+  --powder-petal: #f9dcc4;
+  --peach-glow: #fec89a;
+
+  --text-dark: #3a2e2b;
+  --text-soft: #6b5b57;
+
+  --accent-strong: #e5988b;
+}

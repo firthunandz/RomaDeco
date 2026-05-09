@@ -1,0 +1,86 @@
+---
+import { products } from "../data/products";
+
+const categories = ["todos", ...new Set(products.map(p => p.category.toLowerCase()))];
+
+// Map for display names to keep them user-friendly
+const displayNames = {
+  todos: "Todos los productos",
+  baño: "Baño",
+  barrales: "Barrales",
+  rieles: "Rieles",
+  hogar: "Hogar",
+  organizadores: "Organizadores",
+  accesorios: "Accesorios"
+};
+---
+
+<div class="py-6 flex flex-wrap justify-center gap-4" id="category-filters">
+  {categories.map((category) => (
+    <button
+      data-filter={category}
+      class:list={[
+        "px-6 py-2 rounded-full border transition-all duration-300 text-sm font-medium whitespace-nowrap",
+        category === "todos" 
+          ? "bg-gray-800 text-white border-gray-800 active-filter" 
+          : "bg-white text-text border-petal hover:border-blush"
+      ]}
+    >
+      {displayNames[category] || category.charAt(0).toUpperCase() + category.slice(1)}
+    </button>
+  ))}
+</div>
+
+<script>
+  const filterButtons = document.querySelectorAll("#category-filters button");
+  const products = document.querySelectorAll(".product-item");
+  const noProducts = document.getElementById("no-products");
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const filter = button.getAttribute("data-filter");
+
+      // Update active state
+      filterButtons.forEach(btn => {
+        btn.classList.remove("bg-gray-800", "text-white", "border-gray-800", "active-filter");
+        btn.classList.add("bg-white", "text-text", "border-petal");
+      });
+      button.classList.add("bg-gray-800", "text-white", "border-gray-800", "active-filter");
+      button.classList.remove("bg-white", "text-text", "border-petal");
+
+      // Filter products
+      let visibleCount = 0;
+      products.forEach(product => {
+        const productCategory = product.getAttribute("data-category");
+        if (filter === "todos" || productCategory === filter) {
+          (product as HTMLElement).style.display = "block";
+          product.classList.add("animate-fade-in");
+          visibleCount++;
+        } else {
+          (product as HTMLElement).style.display = "none";
+          product.classList.remove("animate-fade-in");
+        }
+      });
+
+      // Show/hide "no products" message
+      if (noProducts) {
+        if (visibleCount === 0) {
+          noProducts.classList.remove("hidden");
+        } else {
+          noProducts.classList.add("hidden");
+        }
+      }
+    });
+  });
+</script>
+
+<style>
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
