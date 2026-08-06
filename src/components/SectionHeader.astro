@@ -1,0 +1,24 @@
+---
+interface Props {
+  kicker?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  headingLevel?: "h1" | "h2";
+}
+
+const {
+  kicker,
+  title,
+  description,
+  align = "center",
+  headingLevel = "h2",
+} = Astro.props;
+const Heading = headingLevel;
+---
+
+<header class:list={["section-header", align === "left" ? "text-left" : "text-center mx-auto"]}>
+  {kicker && <p class:list={["section-kicker", align === "left" && "!text-left"]}>{kicker}</p>}
+  <Heading class="section-title">{title}</Heading>
+  {description && <p class="section-copy">{description}</p>}
+</header>

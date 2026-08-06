@@ -2,10 +2,8 @@
 import { products } from "../data/products";
 
 const categories = ["todos", ...new Set(products.map(p => p.category.toLowerCase()))];
-
-// Map for display names to keep them user-friendly
-const displayNames = {
-  todos: "Todos los productos",
+const displayNames: Record<string, string> = {
+  todos: "Todos",
   baño: "Baño",
   barrales: "Barrales",
   rieles: "Rieles",
@@ -15,15 +13,17 @@ const displayNames = {
 };
 ---
 
-<div class="py-6 flex flex-wrap justify-center gap-4" id="category-filters">
-  {categories.map((category) => (
+<div class="category-strip flex gap-2.5 overflow-x-auto py-4 sm:flex-wrap sm:justify-center sm:overflow-visible" id="category-filters" aria-label="Filtrar productos por categoría">
+  {categories.map(category => (
     <button
+      type="button"
       data-filter={category}
+      aria-pressed={category === "todos" ? "true" : "false"}
       class:list={[
-        "px-6 py-2 rounded-full border transition-all duration-300 text-sm font-medium whitespace-nowrap",
-        category === "todos" 
-          ? "bg-gray-800 text-white border-gray-800 active-filter" 
-          : "bg-white text-text border-petal hover:border-blush"
+        "shrink-0 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5",
+        category === "todos"
+          ? "active-filter border-text bg-text text-white"
+          : "border-blush/40 bg-white/80 text-text-soft hover:border-accent hover:bg-white hover:text-text"
       ]}
     >
       {displayNames[category] || category.charAt(0).toUpperCase() + category.slice(1)}
@@ -32,55 +32,53 @@ const displayNames = {
 </div>
 
 <script>
-  const filterButtons = document.querySelectorAll("#category-filters button");
-  const products = document.querySelectorAll(".product-item");
-  const noProducts = document.getElementById("no-products");
+  function setupCategoryFilters() {
+    const container = document.getElementById("category-filters");
+    if (!container || container.dataset.initialized === "true") return;
+    container.dataset.initialized = "true";
 
-  filterButtons.forEach(button => {
-    button.addEventListener("click", () => {
-      const filter = button.getAttribute("data-filter");
+    const filterButtons = container.querySelectorAll<HTMLButtonElement>("button");
+    const productItems = document.querySelectorAll<HTMLElement>(".product-item");
+    const noProducts = document.getElementById("no-products");
 
-      // Update active state
-      filterButtons.forEach(btn => {
-        btn.classList.remove("bg-gray-800", "text-white", "border-gray-800", "active-filter");
-        btn.classList.add("bg-white", "text-text", "border-petal");
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+
+        filterButtons.forEach(item => {
+          const isActive = item === button;
+          item.setAttribute("aria-pressed", String(isActive));
+          item.classList.toggle("active-filter", isActive);
+          item.classList.toggle("border-text", isActive);
+          item.classList.toggle("bg-text", isActive);
+          item.classList.toggle("text-white", isActive);
+          item.classList.toggle("border-blush/40", !isActive);
+          item.classList.toggle("bg-white/80", !isActive);
+          item.classList.toggle("text-text-soft", !isActive);
+        });
+
+        let visibleCount = 0;
+        productItems.forEach(product => {
+          const isVisible = filter === "todos" || product.dataset.category === filter;
+          product.hidden = !isVisible;
+          if (isVisible) visibleCount++;
+        });
+
+        noProducts?.classList.toggle("hidden", visibleCount !== 0);
       });
-      button.classList.add("bg-gray-800", "text-white", "border-gray-800", "active-filter");
-      button.classList.remove("bg-white", "text-text", "border-petal");
-
-      // Filter products
-      let visibleCount = 0;
-      products.forEach(product => {
-        const productCategory = product.getAttribute("data-category");
-        if (filter === "todos" || productCategory === filter) {
-          (product as HTMLElement).style.display = "block";
-          product.classList.add("animate-fade-in");
-          visibleCount++;
-        } else {
-          (product as HTMLElement).style.display = "none";
-          product.classList.remove("animate-fade-in");
-        }
-      });
-
-      // Show/hide "no products" message
-      if (noProducts) {
-        if (visibleCount === 0) {
-          noProducts.classList.remove("hidden");
-        } else {
-          noProducts.classList.add("hidden");
-        }
-      }
     });
-  });
+  }
+
+  setupCategoryFilters();
+  document.addEventListener("astro:after-swap", setupCategoryFilters);
 </script>
 
 <style>
-  .animate-fade-in {
-    animation: fadeIn 0.4s ease-out forwards;
+  .category-strip {
+    scrollbar-width: none;
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+  .category-strip::-webkit-scrollbar {
+    display: none;
   }
 </style>

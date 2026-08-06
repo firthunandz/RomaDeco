@@ -3,8 +3,9 @@ import { products } from "../data/products";
 import ProductCard from "./ProductCard.astro";
 ---
 
-<section id="productos" class="py-16 px-6 max-w-6xl mx-auto">
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8" id="product-container">
+<section id="productos" class="section-space !pt-12 sm:!pt-14 lg:!pt-16">
+  <div class="content-container">
+  <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-7 xl:grid-cols-3 2xl:grid-cols-4" id="product-container">
     {
       products.map(product => (
         <div class="product-item" data-category={product.category.toLowerCase()}>
@@ -14,7 +15,10 @@ import ProductCard from "./ProductCard.astro";
     }
   </div>
   
-  <div id="no-products" class="hidden text-center py-20 text-gray-500">
-    No se encontraron productos en esta categoría.
+  <div id="no-products" class="surface-card hidden text-center py-16 px-6 text-text-soft">
+    <span class="mb-3 block text-2xl" aria-hidden="true">◇</span>
+    <p class="font-semibold text-text">No encontramos productos en esta categoría.</p>
+    <p class="mt-1 text-sm">Probá seleccionando otra opción.</p>
+  </div>
   </div>
 </section>

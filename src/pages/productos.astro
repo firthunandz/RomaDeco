@@ -2,20 +2,27 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import Categories from "../components/Categories.astro";
 import ProductGrid from "../components/ProductGrid.astro";
+import SectionHeader from "../components/SectionHeader.astro";
 ---
 
 <MainLayout>
+  <section class="relative overflow-hidden border-b border-blush/25 bg-linear-to-b from-almond to-seashell px-5 py-16 sm:px-6 sm:py-20 xl:px-8 xl:py-24">
+    <div class="absolute -right-20 -top-24 size-64 rounded-full bg-blush/20 blur-3xl" aria-hidden="true"></div>
+    <div class="relative content-container">
+      <SectionHeader
+        kicker="Catálogo RomaCORT"
+        title="Soluciones para cada espacio"
+        description="Explorá nuestra selección de rieles, barrales y accesorios. Filtrá por categoría para encontrar lo que necesitás."
+        headingLevel="h1"
+      />
+    </div>
+  </section>
 
-  <!-- CATEGORIES -->
-  <section class="sticky top-0 z-20 bg-seashell border-b border-[#f1d7cf]">
-    <div class="max-w-6xl mx-auto px-6">
+  <section class="sticky top-0 z-20 border-b border-blush/30 bg-seashell/90 px-5 shadow-sm backdrop-blur-md sm:px-6 xl:px-8">
+    <div class="content-container">
       <Categories />
     </div>
   </section>
 
-  <!-- PRODUCTS -->
-  <section class="py-16 max-w-6xl mx-auto px-6">
-    <ProductGrid />
-  </section>
-
+  <ProductGrid />
 </MainLayout>

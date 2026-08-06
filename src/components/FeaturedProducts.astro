@@ -1,31 +1,50 @@
 ---
 import { products } from "../data/products";
-import ProductCard from "./ProductCard.astro";
+import ProductGallery from "./ProductGallery.astro";
+import SectionHeader from "./SectionHeader.astro";
+import { getProductSlug } from "../utils/productSlug";
 
 const featured = products.filter(p => p.featured);
 ---
 
-<section class="py-16 px-6 max-w-6xl mx-auto">
-  <h2 class="text-2xl font-bold text-center mb-10">
-    Productos principales
-  </h2>
+<section class="bg-white/55 border-b border-blush/20">
+  <div class="section-space content-container">
+    <div class="mb-11 sm:mb-14">
+      <SectionHeader
+        kicker="Selección RomaCORT"
+        title="Nuestros productos destacados"
+        description="Dos soluciones confiables para lograr cortinas suaves, firmes y adaptadas a cada espacio."
+      />
+    </div>
 
-  <div class="overflow-hidden" id="embla">
-    <div class="flex gap-6">
-      {
-        featured.map(product => (
-          <div class="flex-[0_0_100%] sm:flex-[0_0_50%] lg:flex-[0_0_33%]">
-            <ProductCard product={product} />
+    <div class="grid grid-cols-1 gap-7 lg:grid-cols-2 lg:gap-10">
+      {featured.map(product => (
+        <article class="surface-card interactive-card group relative flex flex-col overflow-hidden !border-blush/45">
+          <div class="absolute top-4 left-4 z-10 rounded-full bg-accent px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white shadow-sm">
+            Destacado
           </div>
-        ))
-      }
+          <div class="overflow-hidden">
+            <ProductGallery
+              media={product.media || [{ type: "image", src: product.image, alt: product.name }]}
+              productName={product.name}
+              id={product.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")}
+            />
+          </div>
+          <a
+            href={`/productos/${getProductSlug(product.name)}`}
+            class="flex flex-1 flex-col p-6 sm:p-8 border-t border-blush/25 focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-accent"
+            aria-label={`Ver detalles de ${product.name}`}
+          >
+            <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-accent mb-3">Rieles</p>
+            <h3 class="text-2xl font-bold tracking-tight mb-3 transition-colors duration-200 group-hover:text-accent">{product.name}</h3>
+            <ul class="space-y-2 text-sm leading-relaxed text-text-soft">
+              {product.description.map(item => (
+                <li class="flex gap-2.5"><span class="text-accent font-bold" aria-hidden="true">✓</span><span>{item}</span></li>
+              ))}
+            </ul>
+          </a>
+        </article>
+      ))}
     </div>
   </div>
 </section>
-
-<script>
-  import EmblaCarousel from 'embla-carousel'
-
-  const emblaNode = document.querySelector('#embla') as HTMLElement
-  EmblaCarousel(emblaNode);
-</script> 

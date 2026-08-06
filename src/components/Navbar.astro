@@ -1,23 +1,27 @@
-<nav class="flex items-center justify-between px-6 py-4 bg-petal border-b border-blush/40 shadow-sm">
-  <div class="text-lg font-semibold">
-    Roma deco
+<nav class="relative z-30 bg-petal/95 border-b border-blush/40 shadow-sm backdrop-blur-sm" aria-label="Navegación principal">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 sm:px-6 py-4">
+    <a href="/home" class="text-xl font-extrabold tracking-tight transition-opacity duration-200 hover:opacity-70" aria-label="RomaCORT, inicio">
+      Roma<span class="text-accent">CORT</span>
+    </a>
+
+    <ul class="order-3 flex w-full items-center justify-between border-t border-blush/30 pt-3 text-xs font-semibold sm:justify-center sm:gap-8 md:order-none md:w-auto md:border-0 md:pt-0 md:text-sm">
+      <li><a href="/home" class="nav-link">Inicio</a></li>
+
+      <li><a href="/productos" class="nav-link">Productos</a></li>
+
+      <li><a href="/home#nosotros" class="nav-link">Nosotros</a></li>
+
+      <li><a href="/home#contacto" class="nav-link">Contacto</a></li>
+    </ul>
+
+    <a
+      href="https://wa.me/549XXXXXXXXXX"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-whatsapp !px-4 !py-2.5 sm:!px-5"
+    >
+      <span class="text-base leading-none" aria-hidden="true">●</span>
+      WhatsApp
+    </a>
   </div>
-
-  <ul class="hidden md:flex gap-6 text-sm">
-    <li><a href="/home" class="hover:text-gray-600">Inicio</a></li>
-
-    <li><a href="/productos" class="hover:text-gray-600">Productos</a></li>
-
-    <li><a href="#nosotros" class="hover:text-gray-600">Nosotros</a></li>
-
-    <li><a href="#contacto" class="hover:text-gray-600">Contacto</a></li>
-  </ul>
-
-  <a
-  href="https://wa.me/549XXXXXXXXXX"
-  target="_blank"
-  class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-md text-sm font-medium"
-  >
-    WhatsApp
-  </a>
 </nav>

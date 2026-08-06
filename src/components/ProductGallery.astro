@@ -1,0 +1,172 @@
+---
+export interface GalleryMedia {
+  type: "image" | "video";
+  src: string;
+  alt: string;
+  poster?: string;
+}
+
+interface Props {
+  media: GalleryMedia[];
+  productName: string;
+  id: string;
+}
+
+const { media, productName, id } = Astro.props;
+const galleryId = `gallery-${id}`;
+const firstItem = media[0];
+---
+
+<div class="product-gallery" data-product-gallery data-gallery-id={galleryId}>
+  <div
+    id={`${galleryId}-panel`}
+    class="gallery-stage relative aspect-[4/3] overflow-hidden bg-seashell p-5 sm:p-7 transition-opacity duration-200"
+    role="tabpanel"
+    aria-live="polite"
+    aria-label={`Vista de ${productName}`}
+  >
+    {firstItem.type === "video" ? (
+      <video
+        src={firstItem.src}
+        poster={firstItem.poster}
+        class="h-full w-full object-contain"
+        controls
+        playsinline
+        preload="metadata"
+        aria-label={firstItem.alt}
+      ></video>
+    ) : (
+      <img
+        src={firstItem.src}
+        alt={firstItem.alt}
+        class="h-full w-full object-contain"
+        loading="lazy"
+      />
+    )}
+  </div>
+
+  {media.length > 1 && (
+    <div
+      class="gallery-thumbnails flex gap-2.5 overflow-x-auto border-t border-blush/25 bg-white p-3 sm:p-4"
+      role="tablist"
+      aria-label={`Fotos y videos de ${productName}`}
+    >
+      {media.map((item, index) => (
+        <button
+          type="button"
+          id={`${galleryId}-tab-${index}`}
+          class="gallery-thumbnail relative aspect-square w-16 sm:w-18 shrink-0 overflow-hidden rounded-xl border-2 border-transparent bg-seashell p-1.5 opacity-65 transition-all duration-200 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[active=true]:border-accent data-[active=true]:opacity-100 data-[active=true]:shadow-sm"
+          role="tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`${galleryId}-panel`}
+          aria-label={`${item.type === "video" ? "Reproducir" : "Ver"} ${item.alt}`}
+          tabindex={index === 0 ? 0 : -1}
+          data-active={index === 0 ? "true" : "false"}
+          data-media-type={item.type}
+          data-media-src={item.src}
+          data-media-alt={item.alt}
+          data-media-poster={item.poster || ""}
+        >
+          {item.type === "video" ? (
+            <>
+              {item.poster ? (
+                <img src={item.poster} alt="" class="h-full w-full object-cover" loading="lazy" />
+              ) : (
+                <span class="block h-full w-full bg-almond" aria-hidden="true"></span>
+              )}
+              <span class="absolute inset-0 flex items-center justify-center bg-text/20" aria-hidden="true">
+                <span class="flex size-7 items-center justify-center rounded-full bg-white/90 pl-0.5 text-xs text-text shadow-sm">▶</span>
+              </span>
+            </>
+          ) : (
+            <img src={item.src} alt="" class="h-full w-full object-cover" loading="lazy" />
+          )}
+        </button>
+      ))}
+    </div>
+  )}
+</div>
+
+<script>
+  function setupProductGalleries() {
+    document.querySelectorAll<HTMLElement>("[data-product-gallery]").forEach(gallery => {
+      if (gallery.dataset.initialized === "true") return;
+
+      const stage = gallery.querySelector<HTMLElement>(".gallery-stage");
+      const tabs = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[role='tab']"));
+      if (!stage || tabs.length === 0) return;
+
+      gallery.dataset.initialized = "true";
+      let transitionTimer: number | undefined;
+
+      const showMedia = (tab: HTMLButtonElement, focusTab = false) => {
+        const type = tab.dataset.mediaType;
+        const src = tab.dataset.mediaSrc;
+        const alt = tab.dataset.mediaAlt || "Contenido del producto";
+        const poster = tab.dataset.mediaPoster;
+        if (!src || (type !== "image" && type !== "video")) return;
+
+        tabs.forEach(item => {
+          const isActive = item === tab;
+          item.dataset.active = String(isActive);
+          item.setAttribute("aria-selected", String(isActive));
+          item.tabIndex = isActive ? 0 : -1;
+        });
+
+        if (focusTab) tab.focus();
+        window.clearTimeout(transitionTimer);
+        stage.classList.add("opacity-0");
+
+        transitionTimer = window.setTimeout(() => {
+          stage.replaceChildren();
+
+          if (type === "video") {
+            const video = document.createElement("video");
+            video.src = src;
+            if (poster) video.poster = poster;
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = "metadata";
+            video.setAttribute("aria-label", alt);
+            video.className = "h-full w-full object-contain";
+            stage.append(video);
+          } else {
+            const image = document.createElement("img");
+            image.src = src;
+            image.alt = alt;
+            image.className = "h-full w-full object-contain";
+            stage.append(image);
+          }
+
+          requestAnimationFrame(() => stage.classList.remove("opacity-0"));
+        }, 140);
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => showMedia(tab));
+        tab.addEventListener("keydown", event => {
+          let nextIndex: number | undefined;
+          if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+          if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === "Home") nextIndex = 0;
+          if (event.key === "End") nextIndex = tabs.length - 1;
+
+          if (nextIndex !== undefined) {
+            event.preventDefault();
+            showMedia(tabs[nextIndex], true);
+          }
+        });
+      });
+    });
+  }
+
+  setupProductGalleries();
+  document.addEventListener("astro:after-swap", setupProductGalleries);
+</script>
+
+<style>
+  .gallery-thumbnails {
+    scrollbar-width: thin;
+    scrollbar-color: var(--powder-blush) transparent;
+  }
+</style>

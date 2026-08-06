@@ -1,0 +1,77 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import ProductGallery from "../../components/ProductGallery.astro";
+import { products } from "../../data/products";
+import { getProductSlug } from "../../utils/productSlug";
+
+export function getStaticPaths() {
+  return products.map(product => ({
+    params: { slug: getProductSlug(product.name) },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const colorMedia = product.colors?.filter(color => color.image).map(color => ({
+  type: "image" as const,
+  src: color.image,
+  alt: `${product.name}, color ${color.name}`,
+})) || [];
+const media = product.media || (colorMedia.length > 0
+  ? colorMedia
+  : [{ type: "image" as const, src: product.image, alt: `Vista de ${product.name}` }]);
+const slug = getProductSlug(product.name);
+---
+
+<MainLayout
+  title={`${product.name} | RomaCORT`}
+  description={`${product.name}: ${product.description[0] || "producto disponible en RomaCORT"}.`}
+>
+  <section class="section-space bg-seashell">
+    <div class="content-container">
+      <nav class="mb-7 text-sm text-text-soft" aria-label="Migas de pan">
+        <a href="/productos" class="font-semibold transition-colors duration-200 hover:text-text">Productos</a>
+        <span class="mx-2 text-blush" aria-hidden="true">/</span>
+        <span aria-current="page">{product.name}</span>
+      </nav>
+
+      <article class="grid items-start gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 xl:gap-16">
+        <div class="surface-card overflow-hidden">
+          <ProductGallery media={media} productName={product.name} id={`detail-${slug}`} />
+        </div>
+
+        <div class="lg:py-5">
+          <p class="section-kicker !text-left">{product.category}</p>
+          <h1 class="mb-5 text-3xl font-extrabold leading-tight tracking-[-0.025em] sm:text-4xl lg:text-5xl">{product.name}</h1>
+
+          {product.description.length > 0 && (
+            <ul class="mb-7 space-y-3 text-text-soft">
+              {product.description.map(item => (
+                <li class="flex gap-3 leading-relaxed"><span class="font-bold text-accent" aria-hidden="true">✓</span><span>{item}</span></li>
+              ))}
+            </ul>
+          )}
+
+          {product.sizes?.length > 0 && (
+            <div class="mb-8">
+              <h2 class="mb-3 text-sm font-extrabold uppercase tracking-[0.12em]">Medidas disponibles</h2>
+              <div class="flex flex-wrap gap-2">
+                {product.sizes.map(size => <span class="rounded-full border border-blush/40 bg-white px-3 py-1.5 text-sm text-text-soft shadow-sm">{size}</span>)}
+              </div>
+            </div>
+          )}
+
+          <a
+            href="https://wa.me/549XXXXXXXXXX"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp !py-3.5"
+          >
+            <span class="text-lg leading-none" aria-hidden="true">●</span>
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+</MainLayout>

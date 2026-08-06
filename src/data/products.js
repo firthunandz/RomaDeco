@@ -7,173 +7,91 @@ RIELES
 {
   name: "Riel para cortina americano",
   category: "rieles",
-  image: "/images/products/riel-americano.jpg",
+  image: "/images/products/rieles/riel_americano.jpg",
   featured: false,
-
   colors: [],
-
-  sizes: [
-    "1 m",
-    "1.2 m",
-    "1.4 m",
-    "1.6 m",
-    "1.8 m",
-    "2 m",
-    "2.2 m",
-    "2.4 m",
-    "2.6 m",
-    "2.8 m",
-    "3 m",
-    "3.2 m",
-    "3.4 m",
-    "3.6 m",
-    "3.8 m",
-    "4 m"
-  ],
-
+  sizes: ["1 m", "1.2 m", "1.4 m", "1.6 m", "1.8 m", "2 m", "2.2 m", "2.4 m", "2.6 m", "2.8 m", "3 m", "3.2 m", "3.4 m", "3.6 m", "3.8 m", "4 m"],
   dimensions: null,
-
-  description: [
-    "Sistema de riel tipo americano",
-    "Disponible de 1 a 4 metros"
-  ]
+  description: ["Sistema de riel tipo americano", "Disponible de 1 a 4 metros"]
 },
 
 {
-  name: "Riel para cortina europeo",
+  name: "Riel europeo estándar",
   category: "rieles",
-  image: "/images/products/riel-europeo.jpg",
+  image: "/images/products/rieles/riel_europeo_blanco.jpeg",
   featured: true,
-
-  colors: [],
-
-  sizes: [
-    "1 m",
-    "1.2 m",
-    "1.4 m",
-    "1.6 m",
-    "1.8 m",
-    "2 m",
-    "2.2 m",
-    "2.4 m",
-    "2.6 m",
-    "2.8 m",
-    "3 m",
-    "3.2 m",
-    "3.4 m",
-    "3.6 m",
-    "3.8 m",
-    "4 m"
+  media: [
+    { type: "image", src: "/images/products/rieles/riel_europeo_blanco.jpeg", alt: "Riel europeo estándar completo" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_blanco2.jpeg", alt: "Vista del perfil del riel europeo estándar" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_blanco3.jpeg", alt: "Detalle del riel europeo estándar" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_blanco4.jpeg", alt: "Primer plano del riel europeo estándar" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_correderas_blanco.jpeg", alt: "Correderas del riel europeo estándar" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_correderas_blanco2.jpeg", alt: "Accesorios del riel europeo estándar" }
   ],
-
+  colors: [],
+  sizes: ["1 m", "1.2 m", "1.4 m", "1.6 m", "1.8 m", "2 m", "2.2 m", "2.4 m", "2.6 m", "2.8 m", "3 m", "3.2 m", "3.4 m", "3.6 m", "3.8 m", "4 m"],
   dimensions: null,
-
-  description: [
-    "Sistema de riel tipo europeo",
-    "Disponible de 1 a 4 metros de a 20 cm"
-  ]
+  description: ["Sistema de riel tipo europeo", "Disponible de 1 a 4 metros de a 20 cm"]
 },
 
 {
-  name: "Riel europeo reforzado con corredera giratoria",
+  name: "Riel europeo reforzado",
   category: "rieles",
-  image: "/images/products/riel-europeo-reforzado.jpg",
+  image: "/images/products/rieles/riel_europeo_reforzado.jpeg",
   featured: true,
-
-  colors: [],
-
-  sizes: [
-    "1 m",
-    "1.2 m",
-    "1.4 m",
-    "1.6 m",
-    "1.8 m",
-    "2 m",
-    "2.2 m",
-    "2.4 m",
-    "2.6 m",
-    "2.8 m",
-    "3 m",
-    "3.2 m",
-    "3.4 m",
-    "3.6 m",
-    "3.8 m",
-    "4 m"
+  media: [
+    { type: "image", src: "/images/products/rieles/riel_europeo_reforzado.jpeg", alt: "Riel europeo reforzado completo" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_reforzado_correderas.jpeg", alt: "Correderas del riel europeo reforzado" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_reforzado_correderas2.jpeg", alt: "Detalle de accesorios del riel europeo reforzado" }
   ],
-
+  colors: [],
+  sizes: ["1 m", "1.2 m", "1.4 m", "1.6 m", "1.8 m", "2 m", "2.2 m", "2.4 m", "2.6 m", "2.8 m", "3 m", "3.2 m", "3.4 m", "3.6 m", "3.8 m", "4 m"],
   dimensions: null,
-
-  description: [
-    "Modelo reforzado",
-    "Incluye corredera giratoria",
-    "Disponible de 1 a 4 metros de a 20 cm"
-  ]
+  description: ["Modelo reforzado", "Incluye corredera giratoria", "Disponible de 1 a 4 metros de a 20 cm"]
 },
 
 {
   name: "Bastón para riel tipo europeo",
   category: "rieles",
-  image: "/images/products/baston-riel.jpg",
+  image: "/images/products/rieles/baston_riel.jpg",
   featured: false,
-
   colors: [],
-
   sizes: [],
-
   dimensions: null,
-
-  description: [
-    "Compatible con rieles europeos"
-  ]
+  description: ["Compatible con rieles europeos"]
 },
 
 {
   name: "Corredera plástica con cruce",
   category: "rieles",
-  image: "/images/products/corredera-plastica.jpg",
+  image: "/images/products/rieles/corredera_cruce.jpg",
   featured: false,
-
   colors: [],
-
   sizes: [],
-
   dimensions: null,
-
-  description: [
-    "Corredera plástica con sistema de cruce"
-  ]
+  description: ["Corredera plástica con sistema de cruce"]
 },
 
 {
   name: "Ángulo para riel",
   category: "rieles",
-  image: "/images/products/angulo-riel.jpg",
+  image: "/images/products/soportes/soporte_angulo_corto_comun.jpg",
   featured: false,
-
   colors: [],
-
   sizes: [],
-
   dimensions: null,
-
   description: []
 },
 
 {
   name: "Repuestos para riel tipo americano",
   category: "rieles",
-  image: "/images/products/repuestos-riel.jpg",
+  image: "https://placehold.co/600x400",
   featured: false,
-
   colors: [],
-
   sizes: [],
-
   dimensions: null,
-
-  description: [
-    "Compatible con rieles tipo americano"
-  ]
+  description: ["Compatible con rieles tipo americano"]
 },
 
 /* ======================
@@ -183,219 +101,91 @@ BARRALES
 {
   name: "Barral de madera liso",
   category: "barrales",
-  image: "/images/products/barral-madera.jpg",
+  image: "https://placehold.co/600x400",
   featured: false,
-
-  colors: ["mara"],
-
-  sizes: [
-    "1.3 m",
-    "1.5 m",
-    "1.7 m",
-    "1.9 m",
-    "2.1 m",
-    "2.3 m",
-    "2.5 m",
-    "2.7 m",
-    "3 m"
-  ],
-
-  dimensions: {
-    diameters: ["14 mm", "22 mm", "34 mm"]
-  },
-
-  description: [
-    "Barral de madera liso",
-    "Terminación color mara"
-  ]
+  colors: [{ name: "mara", image: "https://placehold.co/600x400" }],
+  sizes: ["1.3 m", "1.5 m", "1.7 m", "1.9 m", "2.1 m", "2.3 m", "2.5 m", "2.7 m", "3 m"],
+  dimensions: { diameters: ["14 mm", "22 mm", "34 mm"] },
+  description: ["Barral de madera liso", "Terminación color mara"]
 },
 
 {
   name: "Soportes de madera para barrales",
   category: "barrales",
-  image: "/images/products/soportes-madera.jpg",
+  image: "https://placehold.co/600x400",
   featured: false,
-
-  colors: ["mara"],
-
-  sizes: [
-    "Colonial cerrado",
-    "Colonial abierto",
-    "Colonial doble",
-    "Común cerrado",
-    "Común abierto",
-    "Terminal bochita",
-    "Soporte lateral"
-  ],
-
+  colors: [{ name: "mara", image: "https://placehold.co/600x400" }],
+  sizes: ["Colonial cerrado", "Colonial abierto", "Colonial doble", "Común cerrado", "Común abierto", "Terminal bochita", "Soporte lateral"],
   dimensions: null,
-
-  description: [
-    "Soportes y terminales para barrales de madera"
-  ]
+  description: ["Soportes y terminales para barrales de madera"]
 },
 
 {
   name: "Barral extensible de aluminio estriado",
   category: "barrales",
-  image: "/images/products/barral-estriado.jpg",
+  image: "/images/products/rieles/extensible_pulido.jpg",
   featured: false,
-
-  colors: ["plata", "oro", "blanco"],
-
+  colors: [
+    { name: "plata", image: "/images/products/rieles/extensible_pulido.jpg" },
+    { name: "oro", image: "https://placehold.co/600x400" },
+    { name: "blanco", image: "/images/products/rieles/extensible_lujo_blanco.jpg" }
+  ],
   sizes: ["hasta 2 m", "hasta 2.5 m"],
-
   dimensions: null,
-
-  description: [
-    "Diseño estriado",
-    "Extensible",
-    "Ideal para cortinas livianas y medianas"
-  ]
+  description: ["Diseño estriado", "Extensible", "Ideal para cortinas livianas y medianas"]
 },
 
 {
   name: "Barral extensible de aluminio liso",
   category: "barrales",
-  image: "/images/products/barral-liso.jpg",
+  image: "/images/products/rieles/extensible_lujo_blanco.jpg",
   featured: false,
-
-  colors: ["oro", "plata"],
-
+  colors: [
+    { name: "oro", image: "https://placehold.co/600x400" },
+    { name: "plata", image: "/images/products/rieles/extensible_pulido.jpg" }
+  ],
   sizes: ["hasta 2 m"],
-
   dimensions: null,
-
-  description: [
-    "Diseño liso",
-    "Extensible"
-  ]
+  description: ["Diseño liso", "Extensible"]
 },
 
 {
   name: "Barral extensible aluminio lujo liso",
   category: "barrales",
-  image: "/images/products/barral-lujo.jpg",
+  image: "/images/products/rieles/extensible_lujo_blanco.jpg",
   featured: false,
-
-  colors: ["blanco"],
-
+  colors: [{ name: "blanco", image: "/images/products/rieles/extensible_lujo_blanco.jpg" }],
   sizes: ["hasta 2.5 m"],
-
   dimensions: null,
-
-  description: [
-    "Modelo grueso",
-    "Mayor resistencia"
-  ]
-},
-
-{
-  name: "Caño extensible de aluminio natural y pintado",
-  category: "barrales",
-  image: "/images/products/cano-natural.jpg",
-  featured: false,
-
-  colors: ["natural", "pintado"],
-
-  sizes: ["1.40 m", "2 m", "2.20 m"],
-
-  dimensions: null,
-
-  description: [
-    "Caño extensible de aluminio"
-  ]
-},
-
-{
-  name: "Caño extensible lujo estriado pintado",
-  category: "barrales",
-  image: "/images/products/cano-estriado-pintado.jpg",
-  featured: false,
-
-  colors: ["pintado"],
-
-  sizes: ["1.30 m", "2 m", "2.20 m", "2.60 m"],
-
-  dimensions: null,
-
-  description: [
-    "Modelo lujo estriado"
-  ]
-},
-
-{
-  name: "Caño extensible lujo estriado plateado y dorado",
-  category: "barrales",
-  image: "/images/products/cano-estriado-dorado.jpg",
-  featured: false,
-
-  colors: [
-    "plateado mate",
-    "plateado brillante",
-    "dorado mate",
-    "dorado brillante"
-  ],
-
-  sizes: ["1.30 m", "2 m", "2.20 m", "2.60 m"],
-
-  dimensions: null,
-
-  description: [
-    "Modelo lujo estriado"
-  ]
-},
-
-{
-  name: "Caño extensible lujo liso pintado",
-  category: "barrales",
-  image: "/images/products/cano-liso.jpg",
-  featured: false,
-
-  colors: ["pintado"],
-
-  sizes: ["1.30 m", "2 m", "2.20 m", "2.60 m"],
-
-  dimensions: null,
-
-  description: [
-    "Modelo lujo liso"
-  ]
+  description: ["Modelo grueso", "Mayor resistencia"]
 },
 
 {
   name: "Soporte para caño curvo",
   category: "barrales",
-  image: "/images/products/soporte-curvo.jpg",
+  image: "/images/products/soportes/soporte_cano_curvo_blanco.jpg",
   featured: false,
-
-  colors: ["pulido", "pintado"],
-
+  colors: [
+    { name: "pintado", image: "/images/products/soportes/soporte_cano_curvo_blanco.jpg" },
+    { name: "pulido", image: "https://placehold.co/600x400" }
+  ],
   sizes: [],
-
   dimensions: null,
-
-  description: [
-    "Compatible con caños curvos"
-  ]
+  description: ["Compatible con caños curvos"]
 },
 
 {
   name: "Soporte para caño curvo con prolongador",
   category: "barrales",
-  image: "/images/products/soporte-curvo-prolongador.jpg",
+  image: "/images/products/soportes/soporte_cano_curvo_prolongador_blanco.jpg",
   featured: false,
-
-  colors: ["pulido", "pintado"],
-
+  colors: [
+    { name: "pintado", image: "/images/products/soportes/soporte_cano_curvo_prolongador_blanco.jpg" },
+    { name: "pulido", image: "https://placehold.co/600x400" }
+  ],
   sizes: [],
-
   dimensions: null,
-
-  description: [
-    "Incluye prolongador",
-    "Compatible con caños curvos"
-  ]
+  description: ["Incluye prolongador", "Compatible con caños curvos"]
 },
 
 /* ======================
@@ -405,177 +195,161 @@ BAÑO
 {
   name: "Protector para cortina de baño",
   category: "baño",
-  image: "/images/products/protector-bano.jpg",
+  image: "/images/products/protectores/protector_70mc_blanco.jpg",
   featured: false,
-
-  colors: ["blanco", "beige", "cristal"],
-
+  colors: [
+    { name: "blanco", image: "/images/products/protectores/protector_70mc_blanco.jpg" },
+    { name: "beige", image: "/images/products/protectores/protector_70mc_beige.jpg" },
+    { name: "cristal", image: "/images/products/protectores/protector_70mc_transp.jpg" }
+  ],
   sizes: ["1.8 x 1.8 m"],
-
   dimensions: null,
-
-  description: [
-    "Tela plástica lisa gofrada",
-    "Disponible en 50, 70 y 100 micrones",
-    "100% calidad premium",
-    "Cabezal reforzado con proceso antiestático y antihongo"
-  ]
+  description: ["Tela plástica lisa gofrada", "Disponible en 50, 70 y 100 micrones", "100% calidad premium", "Cabezal reforzado con proceso antiestático y antihongo"]
 },
 
 {
-  name: "Cortina doble línea premium - Vencita",
+  name: "Cortina doble línea premium - Venecita",
   category: "baño",
-  image: "/images/products/cortina-vencita.jpg",
+  image: "/images/products/cortinas/cortina_premium_venecita_gris.jpg",
   featured: false,
-
   colors: [
-    "marrón-beige",
-    "azul-celeste",
-    "violeta-lila",
-    "fucsia-rosa",
-    "negro-gris",
-    "verde"
+    { name: "gris", image: "/images/products/cortinas/cortina_premium_venecita_gris.jpg" },
+    { name: "acqua", image: "/images/products/cortinas/cortina_premium_venecita_acqua.jpg" },
+    { name: "celeste", image: "/images/products/cortinas/cortina_premium_venecita_celeste.jpg" },
+    { name: "lila", image: "/images/products/cortinas/cortina_premium_venecita_lila.jpg" },
+    { name: "marron", image: "/images/products/cortinas/cortina_premium_venecita_marron.jpg" },
+    { name: "rosa", image: "/images/products/cortinas/cortina_premium_venecita_rosa.jpg" }
   ],
-
   sizes: ["1.8 x 1.8 m"],
-
   dimensions: null,
-
-  description: [
-    "Tela gofrada con cabezal reforzado y ojalillos inoxidables",
-    "Polietileno gofrado estampado en color (70 micrones)",
-    "Protector de 40 micrones",
-    "Incluye ganchos cadena"
-  ]
+  description: ["Tela gofrada con cabezal reforzado y ojalillos inoxidables", "Incluye ganchos cadena"]
 },
 
 {
   name: "Cortina doble línea premium - Hojas",
   category: "baño",
-  image: "/images/products/cortina-hojas.jpg",
+  image: "/images/products/cortinas/cortina_premium_hojas_verde.jpg",
   featured: false,
-
-  colors: ["verde", "negro", "violeta", "fucsia", "azul", "marrón"],
-
+  colors: [
+    { name: "verde", image: "/images/products/cortinas/cortina_premium_hojas_verde.jpg" },
+    { name: "azul", image: "/images/products/cortinas/cortina_premium_hojas_azul.jpg" },
+    { name: "gris", image: "/images/products/cortinas/cortina_premium_hojas_gris.jpg" },
+    { name: "marron", image: "/images/products/cortinas/cortina_premium_hojas_marron.jpg" },
+    { name: "rosa", image: "/images/products/cortinas/cortina_premium_hojas_rosa.jpg" },
+    { name: "violeta", image: "/images/products/cortinas/cortina_premium_hojas_violeta.jpg" }
+  ],
   sizes: ["1.8 x 1.8 m"],
-
   dimensions: null,
-
-  description: [
-    "Tela gofrada con cabezal reforzado y ojalillos inoxidables",
-    "Incluye ganchos cadena"
-  ]
+  description: ["Tela gofrada con cabezal reforzado y ojalillos inoxidables", "Incluye ganchos cadena"]
 },
 
 {
   name: "Cortina doble línea premium - Rayas",
   category: "baño",
-  image: "/images/products/cortina-rayas.jpg",
+  image: "/images/products/cortinas/cortina_premium_rayas_rojo.jpg",
   featured: false,
-
-  colors: ["rojo", "fucsia", "acqua", "lila"],
-
+  colors: [
+    { name: "rojo", image: "/images/products/cortinas/cortina_premium_rayas_rojo.jpg" },
+    { name: "acqua", image: "/images/products/cortinas/cortina_premium_rayas_acqua.jpg" },
+    { name: "fucsia", image: "/images/products/cortinas/cortina_premium_rayas_fucsia.jpg" },
+    { name: "lila", image: "/images/products/cortinas/cortina_premium_rayas_lila.jpg" }
+  ],
   sizes: ["1.8 x 1.8 m"],
-
   dimensions: null,
-
-  description: [
-    "Tela gofrada con cabezal reforzado",
-    "Incluye ganchos cadena"
-  ]
+  description: ["Tela gofrada con cabezal reforzado", "Incluye ganchos cadena"]
 },
 
 {
   name: "Cortina doble línea premium - Cactus",
   category: "baño",
-  image: "/images/products/cortina-cactus.jpg",
+  image: "/images/products/cortinas/cortina_premium_cactus_verde.jpg",
   featured: false,
-
-  colors: ["azul", "beige", "fucsia", "verde", "lila"],
-
+  colors: [
+    { name: "verde", image: "/images/products/cortinas/cortina_premium_cactus_verde.jpg" },
+    { name: "azul", image: "/images/products/cortinas/cortina_premium_cactus_azul.jpg" },
+    { name: "beige", image: "/images/products/cortinas/cortina_premium_cactus_beige.jpg" },
+    { name: "fucsia", image: "/images/products/cortinas/cortina_premium_cactus_fucsia.jpg" },
+    { name: "lila", image: "/images/products/cortinas/cortina_premium_cactus_lila.jpg" },
+    { name: "rojo", image: "/images/products/cortinas/cortina_premium_cactus_rojo.jpg" }
+  ],
   sizes: ["1.8 x 1.8 m"],
-
   dimensions: null,
-
-  description: [
-    "Tela gofrada con cabezal reforzado",
-    "Incluye ganchos cadena"
-  ]
+  description: ["Tela gofrada con cabezal reforzado", "Incluye ganchos cadena"]
 },
 
 {
   name: "Cortina doble línea premium - Mandalas",
   category: "baño",
-  image: "/images/products/cortina-mandalas.jpg",
+  image: "/images/products/cortinas/cortina_premium_mandalas_rojo.jpg",
   featured: false,
-
-  colors: ["rojo", "fucsia", "azul", "beige", "acqua"],
-
+  colors: [
+    { name: "rojo", image: "/images/products/cortinas/cortina_premium_mandalas_rojo.jpg" },
+    { name: "acqua", image: "/images/products/cortinas/cortina_premium_mandalas_acqua.jpg" },
+    { name: "azul", image: "/images/products/cortinas/cortina_premium_mandalas_azul.jpg" },
+    { name: "fucsia", image: "/images/products/cortinas/cortina_premium_mandalas_fucsia.jpg" },
+    { name: "naranja", image: "/images/products/cortinas/cortina_premium_mandalas_naranja.jpg" }
+  ],
   sizes: ["1.8 x 1.8 m"],
-
   dimensions: null,
-
-  description: [
-    "Tela gofrada con cabezal reforzado",
-    "Incluye ganchos cadena"
-  ]
+  description: ["Tela gofrada con cabezal reforzado", "Incluye ganchos cadena"]
 },
 
 {
-  name: "Alfombra piedra grande",
+  name: "Alfombra piedra XL",
   category: "baño",
-  image: "/images/products/alfombra-grande.jpg",
+  image: "/images/products/alfombras/alfombra_piedra_xl_pleno_blanco.jpg",
   featured: false,
-
   colors: [
-    "blanco",
-    "beige",
-    "negro",
-    "cristal",
-    "caramelo",
-    "verde acqua",
-    "azul",
-    "fucsia",
-    "uva"
+    { name: "blanco", image: "/images/products/alfombras/alfombra_piedra_xl_pleno_blanco.jpg" },
+    { name: "beige", image: "/images/products/alfombras/alfombra_piedra_xl_pleno_beige.jpg" },
+    { name: "negro", image: "/images/products/alfombras/alfombra_piedra_xl_pleno_negro.jpg" },
+    { name: "azul", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_azul.jpg" },
+    { name: "cristal", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_cristal.jpg" },
+    { name: "fucsia", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_fucsia.jpg" }
   ],
-
   sizes: ["40 x 75 cm"],
-
   dimensions: null,
-
-  description: [
-    "100% PVC",
-    "Antideslizante con ventosas",
-    "Disponible en colores plenos y translúcidos"
-  ]
+  description: ["100% PVC", "Antideslizante con ventosas", "Disponible en colores plenos y translúcidos"]
 },
 
 {
   name: "Alfombra piedra mediana",
   category: "baño",
-  image: "/images/products/alfombra-mediana.jpg",
+  image: "/images/products/alfombras/alfombra_piedra_md_pleno_blanco.jpg",
   featured: false,
-
   colors: [
-    "blanco",
-    "beige",
-    "negro",
-    "cristal",
-    "caramelo",
-    "verde acqua",
-    "azul",
-    "fucsia",
-    "uva"
+    { name: "blanco", image: "/images/products/alfombras/alfombra_piedra_md_pleno_blanco.jpg" },
+    { name: "beige", image: "/images/products/alfombras/alfombra_piedra_md_pleno_beige.jpg" },
+    { name: "negro", image: "/images/products/alfombras/alfombra_piedra_md_pleno_negro.jpg" },
+    { name: "azul", image: "/images/products/alfombras/alfombra_piedra_md_taslucido_azul.jpg" },
+    { name: "cristal", image: "/images/products/alfombras/alfombra_piedra_md_taslucido_cristal.jpg" }
   ],
-
   sizes: ["40 x 60 cm"],
-
   dimensions: null,
+  description: ["100% PVC", "Antideslizante con ventosas"]
+},
 
-  description: [
-    "100% PVC",
-    "Antideslizante con ventosas"
-  ]
+{
+  name: "Alfombra Shaggy",
+  category: "baño",
+  image: "/images/products/alfombras/alfombra_shaggy_gris.jpg",
+  featured: false,
+  colors: [
+    { name: "gris", image: "/images/products/alfombras/alfombra_shaggy_gris.jpg" },
+    { name: "beige", image: "/images/products/alfombras/alfombra_shaggy_beige.jpg" },
+    { name: "blanco", image: "/images/products/alfombras/alfombra_shaggy_blanco.jpg" },
+    { name: "negro", image: "/images/products/alfombras/alfombra_shaggy_negro.jpg" },
+    { name: "rojo", image: "/images/products/alfombras/alfombra_shaggy_rojo.jpg" },
+    { name: "celeste", image: "/images/products/alfombras/alfombra_shaggy_celeste.jpg" },
+    { name: "acqua", image: "/images/products/alfombras/alfombra_shaggy_acqua.jpg" },
+    { name: "fucsia", image: "/images/products/alfombras/alfombra_shaggy_fucsia.jpg" },
+    { name: "marron", image: "/images/products/alfombras/alfombra_shaggy_marron.jpg" },
+    { name: "crema", image: "/images/products/alfombras/alfombra_shaggy_crema.jpg" },
+    { name: "azul", image: "/images/products/alfombras/alfombra_shaggy_azul.jpg" }
+  ],
+  sizes: [],
+  dimensions: null,
+  description: ["Textura suave", "Varios colores"]
 },
 
 /* ======================
@@ -585,89 +359,34 @@ ORGANIZADORES
 {
   name: "Repisas organizadoras",
   category: "organizadores",
-  image: "/images/products/repisas.jpg",
+  image: "/images/products/organizadores/repisa_simple_chica.jpg",
   featured: false,
-
-  colors: ["blanco"],
-
-  sizes: [
-    "Simple chica",
-    "Doble chica",
-    "Triple chica",
-    "Porta rollo chica",
-    "Simple grande",
-    "Doble grande",
-    "Triple grande",
-    "Porta rollo grande"
-  ],
-
+  colors: [{ name: "blanco", image: "/images/products/organizadores/repisa_simple_chica.jpg" }],
+  sizes: ["Simple chica", "Doble chica", "Triple chica", "Porta rollo chica", "Simple grande", "Doble grande", "Triple grande", "Porta rollo grande"],
   dimensions: null,
-
-  description: [
-    "Plastificado blanco:",
-    "Simple chica",
-    "Doble chica",
-    "Triple chica",
-    "Porta rollo chica",
-    "Simple grande",
-    "Doble grande",
-    "Triple grande",
-    "Porta rollo grande"
-  ]
+  description: ["Plastificado blanco", "Varios modelos"]
 },
 
 {
   name: "Esquineros organizadores",
   category: "organizadores",
-  image: "/images/products/esquineros.jpg",
+  image: "https://placehold.co/600x400",
   featured: false,
-
-  colors: ["blanco"],
-
-  sizes: [
-    "Simple chico",
-    "Simple grande",
-    "Doble",
-    "Triple chico",
-    "Triple grande"
-  ],
-
+  colors: [{ name: "blanco", image: "https://placehold.co/600x400" }],
+  sizes: ["Simple chico", "Simple grande", "Doble", "Triple chico", "Triple grande"],
   dimensions: null,
-
-  description: [
-    "Simple chico",
-    "Simple grande",
-    "Doble",
-    "Triple chico",
-    "Triple grande"
-  ]
+  description: ["Diseño para esquina", "Ahorra espacio"]
 },
 
 {
   name: "Organizadores para ducha",
   category: "organizadores",
-  image: "/images/products/organizador-ducha.jpg",
+  image: "/images/products/organizadores/organizador_ducha_simple.jpg",
   featured: false,
-
-  colors: ["blanco"],
-
-  sizes: [
-    "Simple chico",
-    "Simple grande",
-    "Doble chico",
-    "Doble grande",
-    "Jabonera grande"
-  ],
-
+  colors: [{ name: "blanco", image: "/images/products/organizadores/organizador_ducha_simple.jpg" }],
+  sizes: ["Simple chico", "Simple grande", "Doble chico", "Doble grande", "Jabonera grande"],
   dimensions: null,
-
-  description: [
-    "Simple chico",
-    "Simple grande",
-    "Doble chico",
-    "Doble grande",
-    "Jabonera grande"
-  ]
+  description: ["Especial para ducha", "Resistente a la humedad"]
 },
 
 /* ======================
@@ -675,121 +394,49 @@ HOGAR
 ====================== */
 
 {
-  name: "Funda para tabla de planchar estampada",
-  category: "hogar",
-  image: "/images/products/funda-tabla-estampada.jpg",
-  featured: false,
-
-  colors: ["estampados surtidos"],
-
-  sizes: ["0.45 x 1.00 m"],
-
-  dimensions: null,
-
-  description: [
-    "Tela de algodón y poliéster",
-    "Acolchada con ajuste elastizado"
-  ]
-},
-
-{
-  name: "Funda para tabla de planchar metalizada",
-  category: "hogar",
-  image: "/images/products/funda-tabla-metalizada.jpg",
-  featured: false,
-
-  colors: ["gris metalizado"],
-
-  sizes: ["0.45 x 1.00 m"],
-
-  dimensions: null,
-
-  description: [
-    "Tela aluminizada",
-    "Muy resistente",
-    "Acolchada con ajuste elastizado"
-  ]
-},
-
-{
   name: "Tender de pie línea premium",
   category: "hogar",
-  image: "/images/products/tender-premium.jpg",
-  featured: true,
-
+  image: "/images/products/tendederos/tendedero_alas_canio.jpg",
+  featured: false,
   colors: [],
-
   sizes: ["10 varillas"],
-
   dimensions: null,
-
-  description: [
-    "Disponible con alas y sin alas",
-    "Estructura resistente"
-  ]
+  description: ["Disponible con alas y sin alas", "Estructura resistente"]
 },
 
 {
   name: "Tender de pie línea económica",
   category: "hogar",
-  image: "/images/products/tender-economico.jpg",
+  image: "/images/products/tendederos/tendedero_simple.jpg",
   featured: false,
-
   colors: [],
-
   sizes: ["7 varillas"],
-
   dimensions: null,
-
-  description: [
-    "Disponible con alas y sin alas"
-  ]
-},
-
-{
-  name: "Soporte para microondas",
-  category: "hogar",
-  image: "/images/products/soporte-microondas.jpg",
-  featured: false,
-
-  colors: [],
-
-  sizes: [],
-
-  dimensions: null,
-
-  description: []
+  description: ["Disponible con alas y sin alas"]
 },
 
 {
   name: "Escurridor de platos Luxury",
   category: "hogar",
-  image: "/images/products/escurridor-luxury.jpg",
-  featured: true,
-
-  colors: ["blanco", "gris"],
-
+  image: "/images/products/escurridor/escurridor_luxury_blanco.jpg",
+  featured: false,
+  colors: [
+    { name: "blanco", image: "/images/products/escurridor/escurridor_luxury_blanco.jpg" },
+    { name: "gris", image: "/images/products/escurridor/escurridor_luxury_gris.jpg" }
+  ],
   sizes: [],
-
   dimensions: null,
-
-  description: [
-    "Diseño moderno y resistente"
-  ]
+  description: ["Diseño moderno y resistente"]
 },
 
 {
   name: "Escurridor de platos tijera",
   category: "hogar",
-  image: "/images/products/escurridor-tijera.jpg",
+  image: "/images/products/escurridor/escurridor_tijera_gris.jpg",
   featured: false,
-
-  colors: ["gris"],
-
+  colors: [{ name: "gris", image: "/images/products/escurridor/escurridor_tijera_gris.jpg" }],
   sizes: [],
-
   dimensions: null,
-
   description: []
 },
 
@@ -800,24 +447,11 @@ ACCESORIOS
 {
   name: "Ganchos para cortinas",
   category: "accesorios",
-  image: "/images/products/ganchos-cortina.jpg",
+  image: "/images/products/rieles/corredera_simple.jpg",
   featured: false,
-
   colors: [],
-
-  sizes: [
-    "Pitón de hierro",
-    "Ruflete plástico",
-    "Ruflete de hierro",
-    "Pitón plástico",
-    "Inglés",
-    "Alfiler"
-  ],
-
+  sizes: ["Pitón de hierro", "Ruflete plástico", "Ruflete de hierro", "Pitón plástico", "Inglés", "Alfiler"],
   dimensions: null,
-
-  description: [
-    "Accesorios para instalación de cortinas"
-  ]
+  description: ["Accesorios para instalación de cortinas"]
 },
 ]
