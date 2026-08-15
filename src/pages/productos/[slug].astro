@@ -5,7 +5,7 @@ import { products } from "../../data/products";
 import { getProductSlug } from "../../utils/productSlug";
 
 export function getStaticPaths() {
-  return products.map(product => ({
+  return products.filter(product => product.visible !== false).map(product => ({
     params: { slug: getProductSlug(product.name) },
     props: { product },
   }));

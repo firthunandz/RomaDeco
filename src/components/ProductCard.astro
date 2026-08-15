@@ -1,83 +1,200 @@
 ---
 import { getProductSlug } from "../utils/productSlug";
+import ProductGallery from "./ProductGallery.astro";
 
+interface ProductVariant {
+  size?: string;
+  model?: string;
+  id?: string;
+  label?: string;
+  group?: string;
+  image: string;
+  referenceImage?: boolean;
+}
 interface Props {
   product: {
-    name: string;
-    image: string;
-    description: string[];
-    category: string;
+    name: string; image: string; description: string[]; category: string;
     colors?: { name: string; image: string }[];
+    availableColors?: string[];
+    sizes?: string[];
+    includes?: string[];
+    maxLength?: string;
+    media?: { type: "image" | "video"; src: string; alt: string; poster?: string }[];
+    variants?: ProductVariant[];
   };
 }
 
 const { product } = Astro.props;
 const hasColors = product.colors && product.colors.length > 1;
+const hasVariants = product.variants && product.variants.length > 0;
+const hasGallery = product.media && product.media.length > 1;
 const productHref = `/productos/${getProductSlug(product.name)}`;
+const firstVariant = product.variants?.[0];
+const variantSizes = [...new Set((product.variants?.map(variant => variant.size) || []).filter((size): size is string => Boolean(size)))];
+const displaySizes = variantSizes.length > 0 ? variantSizes : product.sizes || [];
+const modelVariants = product.variants?.filter((variant, index, variants) =>
+  variants.findIndex(item => (item.label || item.model) === (variant.label || variant.model)) === index
+) || [];
+const variantGroups = [...new Set(modelVariants.map(variant => variant.group || ""))];
+const firstVariantLabel = firstVariant?.label || firstVariant?.model;
+const formatList = (items: string[]) => items.join(", ").replace(/, ([^,]*)$/, " y $1");
+const hasStructuredInfo = (hasVariants && displaySizes.length > 0) || product.availableColors || product.includes || product.maxLength;
 
 const colorMap: Record<string, string> = {
-  beige: "#d4b896", gris: "#9e9e9e", gris_oscuro: "#616161",
-  blanco: "#f5f5f5", negro: "#212121", azul: "#1565c0",
-  fucsia: "#e91e8c", rosa: "#f48fb1", verde: "#2e7d32",
-  rojo: "#c62828", naranja: "#e65100", marron: "#5d4037",
-  crema: "#f5e6c8", mara: "#c8a882", oro: "#cfb53b",
-  plata: "#a8a8a8", turquesa: "#00897b", violeta: "#6a1b9a",
-  lila: "#ce93d8", celeste: "#81d4fa", acqua: "#80cbc4",
-  cristal: "#e0f7fa", pulido: "#e0e0e0", pintado: "#bdbdbd"
+  beige: "#d4b896", gris: "#9e9e9e", gris_oscuro: "#616161", blanco: "#f5f5f5",
+  negro: "#212121", azul: "#1565c0", fucsia: "#e91e8c", rosa: "#f48fb1",
+  verde: "#2e7d32", rojo: "#c62828", naranja: "#e65100", marron: "#5d4037",
+  crema: "#f5e6c8", mara: "#c8a882", oro: "#cfb53b", plata: "#a8a8a8",
+  turquesa: "#00897b", violeta: "#6a1b9a", lila: "#ce93d8", celeste: "#81d4fa",
+  acqua: "#80cbc4", cristal: "#e0f7fa", pulido: "#e0e0e0", pintado: "#bdbdbd"
 };
-
 const getHex = (colorName: string) => {
   const normalized = colorName.toLowerCase().trim();
   return colorMap[normalized] || colorMap[normalized.split(" ")[0]] || "#cccccc";
 };
 ---
 
-<a
-  href={productHref}
-  class="product-card surface-card interactive-card group relative flex h-full flex-col overflow-hidden !rounded-2xl cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
-  aria-label={`Ver detalles de ${product.name}`}
+<article
+  class="product-card surface-card interactive-card group relative flex h-full flex-col overflow-hidden !rounded-2xl"
+  data-variant-card={hasVariants ? "true" : undefined}
+  data-product-name={product.name}
 >
-  <div class="relative aspect-[4/3] overflow-hidden bg-seashell p-4 sm:p-5 flex items-center justify-center border-b border-blush/20">
-    <img
-      src={product.image}
-      alt={`Vista de ${product.name}`}
-      class="w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.035]"
-      loading="lazy"
-    />
-  </div>
+  {hasGallery ? (
+    <div class="overflow-hidden border-b border-blush/20">
+      <ProductGallery
+        media={product.media!}
+        productName={product.name}
+        id={`card-${getProductSlug(product.name)}`}
+        compact
+      />
+    </div>
+  ) : (
+    <a href={productHref} class="relative aspect-[4/3] overflow-hidden bg-seashell p-4 sm:p-5 flex items-center justify-center border-b border-blush/20 focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-accent" aria-label={`Ver detalles de ${product.name}`}>
+      <img
+        src={firstVariant?.image || product.image}
+        alt={firstVariant ? `${product.name}, modelo ${firstVariantLabel}` : `Vista de ${product.name}`}
+        class="product-card-image w-full h-full object-contain transition-transform duration-200 group-hover:scale-[1.035]"
+        loading="lazy"
+      />
+    </a>
+  )}
 
   <div class="flex flex-1 flex-col p-5 sm:p-6">
-    <span class="text-[10px] uppercase tracking-[0.16em] text-accent font-extrabold mb-2 block">
-      {product.category}
-    </span>
-
+    <span class="text-[10px] uppercase tracking-[0.16em] text-accent font-extrabold mb-2 block">{product.category}</span>
     <h3 class="font-bold text-lg leading-snug mb-3 transition-colors duration-200 group-hover:text-accent">
-      {product.name}
+      <a href={productHref} class="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{product.name}</a>
     </h3>
 
-    {product.description.length > 0 && (
-      <ul class="text-sm leading-relaxed text-text-soft mb-5 space-y-1.5">
-        {product.description.slice(0, 3).map(item => (
-          <li class="flex gap-2"><span class="text-accent" aria-hidden="true">•</span><span>{item}</span></li>
+    {hasVariants && firstVariant ? (
+      <div class="mb-4" data-variant-selector>
+        <p class="variant-label mb-3 text-sm font-bold text-text" aria-live="polite">
+          {firstVariant.size ? <>{firstVariant.size} <span class="text-accent" aria-hidden="true">·</span> </> : null}{firstVariantLabel}
+        </p>
+        {variantSizes.length > 0 && (
+          <div class="mb-3 flex flex-wrap gap-2" aria-label={`Tamaños disponibles para ${product.name}`}>
+            {variantSizes.map((size, index) => (
+              <button type="button" class="variant-size rounded-full border border-blush/50 bg-white px-3 py-1.5 text-xs font-bold text-text-soft transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[active=true]:border-accent data-[active=true]:bg-accent data-[active=true]:text-white" data-size={size} data-active={index === 0 ? "true" : "false"} aria-pressed={index === 0 ? "true" : "false"} aria-label={`Seleccionar tamaño ${size} de ${product.name}`}>
+                {size}
+              </button>
+            ))}
+          </div>
+        )}
+        {variantGroups.map(group => (
+          <div class="mb-2 last:mb-0">
+            {group && <p class="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-text-soft">{group}</p>}
+            <div class="variant-thumbnails flex gap-2 overflow-x-auto pb-1" aria-label={`${group || "Modelos"} de ${product.name}`}>
+              {modelVariants.filter(variant => (variant.group || "") === group).map((variant, index) => {
+                const label = variant.label || variant.model;
+                const isFirst = variant === modelVariants[0];
+                return (
+                  <button type="button" class="variant-model relative size-14 shrink-0 overflow-hidden rounded-xl border-2 border-transparent bg-seashell p-1 opacity-70 transition-all hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[active=true]:border-accent data-[active=true]:opacity-100 data-[active=true]:shadow-sm" data-model={label} data-active={isFirst ? "true" : "false"} aria-pressed={isFirst ? "true" : "false"} aria-label={`Seleccionar modelo ${label} de ${product.name}`} title={label}>
+                    <img src={variant.image} alt="" class="h-full w-full object-cover" loading="lazy" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         ))}
+        <p class="variant-reference mt-2 text-[11px] leading-snug text-text-soft" hidden={!firstVariant.referenceImage}>Foto de referencia con modelos variados.</p>
+        <script type="application/json" data-variants set:html={JSON.stringify(product.variants)}></script>
+      </div>
+    ) : product.description.length > 0 && (
+      <ul class="text-sm leading-relaxed text-text-soft mb-5 space-y-1.5">
+        {product.description.slice(0, 3).map(item => <li class="flex gap-2"><span class="text-accent" aria-hidden="true">•</span><span>{item}</span></li>)}
       </ul>
+    )}
+
+    {hasStructuredInfo && (
+      <dl class="mt-auto space-y-1 text-xs leading-relaxed text-text-soft">
+        {hasVariants && displaySizes.length > 0 && <div><dt class="inline font-bold text-text">{variantSizes.length > 0 ? "Tamaños disponibles:" : "Medidas disponibles:"}</dt> <dd class="inline">{formatList(displaySizes)}</dd></div>}
+        {product.availableColors && <div><dt class="inline font-bold text-text">Colores disponibles:</dt> <dd class="inline">{formatList(product.availableColors)}</dd></div>}
+        {product.includes && <div><dt class="inline font-bold text-text">Incluye:</dt> <dd class="inline">{formatList(product.includes).toLowerCase()}</dd></div>}
+        {product.maxLength && <div><dt class="inline font-bold text-text">Medida máxima:</dt> <dd class="inline">{product.maxLength}</dd></div>}
+      </dl>
     )}
 
     {hasColors && (
       <div class="mt-auto">
         <p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-text-soft">Colores disponibles</p>
         <div class="flex flex-wrap gap-2" aria-label={`Colores disponibles para ${product.name}`}>
-          {product.colors.map(color => (
-            <span
-              class="size-6 rounded-full"
-              title={color.name}
-              aria-label={color.name}
-              role="img"
-              style={`background-color: ${getHex(color.name)}; border: 2px solid white; box-shadow: 0 0 0 1px rgba(58,46,43,0.16);`}
-            ></span>
-          ))}
+          {product.colors!.map(color => <span class="size-6 rounded-full" title={color.name} aria-label={color.name} role="img" style={`background-color: ${getHex(color.name)}; border: 2px solid white; box-shadow: 0 0 0 1px rgba(58,46,43,0.16);`}></span>)}
         </div>
       </div>
     )}
   </div>
-</a>
+</article>
+
+<script>
+  function setupVariantCards() {
+    document.querySelectorAll<HTMLElement>("[data-variant-card='true']").forEach(card => {
+      if (card.dataset.initialized === "true") return;
+      const data = card.querySelector<HTMLScriptElement>("[data-variants]");
+      const image = card.querySelector<HTMLImageElement>(".product-card-image");
+      const label = card.querySelector<HTMLElement>(".variant-label");
+      const reference = card.querySelector<HTMLElement>(".variant-reference");
+      const sizeButtons = Array.from(card.querySelectorAll<HTMLButtonElement>(".variant-size"));
+      const modelButtons = Array.from(card.querySelectorAll<HTMLButtonElement>(".variant-model"));
+      if (!data?.textContent || !image || !label) return;
+
+      const variants = JSON.parse(data.textContent) as Array<{ size?: string; model?: string; label?: string; image: string; referenceImage?: boolean }>;
+      let currentSize = variants[0]?.size;
+      let currentModel = variants[0]?.label || variants[0]?.model;
+      card.dataset.initialized = "true";
+
+      const updateVariant = () => {
+        const variant = variants.find(item => (!currentSize || item.size === currentSize) && (item.label || item.model) === currentModel);
+        if (!variant) return;
+        const variantLabel = variant.label || variant.model;
+        image.src = variant.image;
+        image.alt = `${card.dataset.productName}, modelo ${variantLabel}`;
+        label.textContent = variant.size ? `${variant.size} · ${variantLabel}` : variantLabel || "";
+        if (reference) reference.hidden = !variant.referenceImage;
+        sizeButtons.forEach(button => {
+          const active = button.dataset.size === currentSize;
+          button.dataset.active = String(active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        modelButtons.forEach(button => {
+          const active = button.dataset.model === currentModel;
+          button.dataset.active = String(active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+      };
+
+      sizeButtons.forEach(button => button.addEventListener("click", () => {
+        currentSize = button.dataset.size;
+        updateVariant();
+      }));
+      modelButtons.forEach(button => button.addEventListener("click", () => {
+        currentModel = button.dataset.model;
+        updateVariant();
+      }));
+    });
+  }
+  setupVariantCards();
+  document.addEventListener("astro:after-swap", setupVariantCards);
+</script>
+
+<style>
+  .variant-thumbnails { scrollbar-width: thin; scrollbar-color: var(--powder-blush) transparent; }
+</style>

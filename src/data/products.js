@@ -1,3 +1,8 @@
+const ironProductDetails = {
+  availableColors: ["Blanco", "Negro", "Plata"],
+  maxLength: "2,6 m"
+};
+
 export const products = [
 
 /* ======================
@@ -8,6 +13,7 @@ RIELES
   name: "Riel para cortina americano",
   category: "rieles",
   image: "/images/products/rieles/riel_americano.jpg",
+  visible: false,
   featured: false,
   colors: [],
   sizes: ["1 m", "1.2 m", "1.4 m", "1.6 m", "1.8 m", "2 m", "2.2 m", "2.4 m", "2.6 m", "2.8 m", "3 m", "3.2 m", "3.4 m", "3.6 m", "3.8 m", "4 m"],
@@ -73,9 +79,31 @@ RIELES
 },
 
 {
-  name: "Ángulo para riel",
+  name: "Ángulo para riel reforzado",
   category: "rieles",
-  image: "/images/products/soportes/soporte_angulo_corto_comun.jpg",
+  image: "/images/products/soportes/rieles/soporte-riel-reforzado.jpg",
+  featured: false,
+  colors: [],
+  sizes: [],
+  dimensions: null,
+  description: []
+},
+
+{
+  name: "Ángulo de riel común corto",
+  category: "rieles",
+  image: "/images/products/soportes/rieles/soporte_angulo_corto_comun.jpg",
+  featured: false,
+  colors: [],
+  sizes: [],
+  dimensions: null,
+  description: []
+},
+
+{
+  name: "Ángulo de riel común largo",
+  category: "rieles",
+  image: "/images/products/soportes/rieles/soporte_angulo_largo_comun.jpg",
   featured: false,
   colors: [],
   sizes: [],
@@ -87,6 +115,7 @@ RIELES
   name: "Repuestos para riel tipo americano",
   category: "rieles",
   image: "https://placehold.co/600x400",
+  visible: false,
   featured: false,
   colors: [],
   sizes: [],
@@ -99,9 +128,81 @@ BARRALES
 ====================== */
 
 {
+  name: "Barral de hierro 7/8",
+  category: "barrales",
+  image: "/images/products/soportes/hierro/hierro-7octavos-kit.jpg",
+  featured: false,
+  colors: [],
+  ...ironProductDetails,
+  sizes: [],
+  dimensions: null,
+  description: ["Barral y soportes para cortinado de interior"]
+},
+
+{
+  name: "Terminal para barral de hierro 7/8",
+  category: "barrales",
+  image: "/images/products/soportes/hierro/terminal-hierro-7octavos.jpg",
+  featured: false,
+  colors: [],
+  availableColors: ironProductDetails.availableColors,
+  sizes: [],
+  dimensions: null,
+  description: ["Terminal para el sistema de barral de hierro 7/8"]
+},
+
+{
+  name: "Argolla de hierro",
+  category: "barrales",
+  image: "/images/products/soportes/hierro/argolla-hierro.jpg",
+  featured: false,
+  colors: [],
+  availableColors: ironProductDetails.availableColors,
+  sizes: [],
+  dimensions: null,
+  description: ["Argolla para barral de hierro"]
+},
+
+{
+  name: "Soporte simple de hierro",
+  category: "barrales",
+  image: "/images/products/soportes/hierro/soporte-hierro-simple.jpg",
+  featured: false,
+  colors: [],
+  availableColors: ironProductDetails.availableColors,
+  sizes: [],
+  dimensions: null,
+  description: ["Soporte simple para barral de hierro 7/8"]
+},
+
+{
+  name: "Soporte doble para barral 7/8",
+  category: "barrales",
+  image: "/images/products/soportes/hierro/soporte-doble-barral-7-octavos.jpg",
+  featured: false,
+  colors: [],
+  availableColors: ironProductDetails.availableColors,
+  sizes: [],
+  dimensions: null,
+  description: ["Soporte doble para barral de hierro"]
+},
+
+{
+  name: "Accesorios para barral de hierro 7/8",
+  category: "barrales",
+  image: "/images/products/soportes/hierro/hierro-variado.jpg",
+  featured: false,
+  colors: [],
+  availableColors: ironProductDetails.availableColors,
+  sizes: [],
+  dimensions: null,
+  description: ["Imagen de referencia con accesorios variados"]
+},
+
+{
   name: "Barral de madera liso",
   category: "barrales",
-  image: "https://placehold.co/600x400",
+  image: "/images/products/madera/barral-madera.jpg",
   featured: false,
   colors: [{ name: "mara", image: "https://placehold.co/600x400" }],
   sizes: ["1.3 m", "1.5 m", "1.7 m", "1.9 m", "2.1 m", "2.3 m", "2.5 m", "2.7 m", "3 m"],
@@ -112,18 +213,33 @@ BARRALES
 {
   name: "Soportes de madera para barrales",
   category: "barrales",
-  image: "https://placehold.co/600x400",
+  image: "/images/products/soportes/madera/soporte_colonial_abierto_22mm.jpg",
   featured: false,
-  colors: [{ name: "mara", image: "https://placehold.co/600x400" }],
-  sizes: ["Colonial cerrado", "Colonial abierto", "Colonial doble", "Común cerrado", "Común abierto", "Terminal bochita", "Soporte lateral"],
+  colors: [],
+  sizes: ["14 mm", "22 mm", "34 mm"],
+  includes: ["Tornillo", "Tarugo"],
+  variants: [
+    { id: "colonial-abierto-simple", label: "Colonial abierto simple", group: "Coloniales", image: "/images/products/soportes/madera/soporte_colonial_abierto_22mm.jpg" },
+    { id: "colonial-abierto-doble", label: "Colonial abierto doble", group: "Coloniales", image: "/images/products/soportes/madera/soporte_doble_colonial_abierto_22mm.jpg" },
+    { id: "colonial-cerrado-simple", label: "Colonial cerrado simple", group: "Coloniales", image: "/images/products/soportes/madera/soporte_colonial_cerrado_22mm.jpg" },
+    { id: "colonial-cerrado-doble", label: "Colonial cerrado doble", group: "Coloniales", image: "/images/products/soportes/madera/soporte_doble_colonial_cerrado_22mm.jpg" },
+    { id: "terminal-colonial", label: "Terminal colonial", group: "Otros modelos", image: "/images/products/soportes/madera/terminal_22mm.jpg" },
+    { id: "soporte-comun-simple", label: "Soporte común simple", group: "Otros modelos", image: "/images/products/soportes/madera/soportes-madera-variado.jpg", referenceImage: true },
+    { id: "soporte-comun-doble", label: "Soporte común doble", group: "Otros modelos", image: "/images/products/soportes/madera/soporte_doble_comun_22mm.jpg" },
+    { id: "argolla-madera", label: "Argolla de madera con gancho metálico", group: "Otros modelos", image: "/images/products/soportes/madera/soportes-madera-variado.jpg", referenceImage: true }
+  ],
   dimensions: null,
-  description: ["Soportes y terminales para barrales de madera"]
+  description: ["Soportes y terminales para barrales de madera", "Incluye tornillo y tarugo"]
 },
+
+/* ======================
+BAÑO
+====================== */
 
 {
   name: "Barral extensible de aluminio estriado",
-  category: "barrales",
-  image: "/images/products/rieles/extensible_pulido.jpg",
+  category: "baño",
+  image: "/images/products/soportes/baño/extensible_estriado.jpg",
   featured: false,
   colors: [
     { name: "plata", image: "/images/products/rieles/extensible_pulido.jpg" },
@@ -136,9 +252,9 @@ BARRALES
 },
 
 {
-  name: "Barral extensible de aluminio liso",
-  category: "barrales",
-  image: "/images/products/rieles/extensible_lujo_blanco.jpg",
+  name: "Barral extensible de aluminio fino",
+  category: "baño",
+  image: "/images/products/soportes/baño/extensible-fino.jpg",
   featured: false,
   colors: [
     { name: "oro", image: "https://placehold.co/600x400" },
@@ -146,15 +262,15 @@ BARRALES
   ],
   sizes: ["hasta 2 m"],
   dimensions: null,
-  description: ["Diseño liso", "Extensible"]
+  description: ["Diseño fino", "Extensible"]
 },
 
 {
   name: "Barral extensible aluminio lujo liso",
-  category: "barrales",
-  image: "/images/products/rieles/extensible_lujo_blanco.jpg",
+  category: "baño",
+  image: "/images/products/soportes/baño/extensible-lujo.jpg",
   featured: false,
-  colors: [{ name: "blanco", image: "/images/products/rieles/extensible_lujo_blanco.jpg" }],
+  colors: [{ name: "blanco", image: "/images/products/soportes/baño/extensible-lujo.jpg" }],
   sizes: ["hasta 2.5 m"],
   dimensions: null,
   description: ["Modelo grueso", "Mayor resistencia"]
@@ -162,11 +278,11 @@ BARRALES
 
 {
   name: "Soporte para caño curvo",
-  category: "barrales",
-  image: "/images/products/soportes/soporte_cano_curvo_blanco.jpg",
+  category: "baño",
+  image: "/images/products/soportes/baño/soporte_cano_curvo_blanco.jpg",
   featured: false,
   colors: [
-    { name: "pintado", image: "/images/products/soportes/soporte_cano_curvo_blanco.jpg" },
+    { name: "pintado", image: "/images/products/soportes/baño/soporte_cano_curvo_blanco.jpg" },
     { name: "pulido", image: "https://placehold.co/600x400" }
   ],
   sizes: [],
@@ -176,21 +292,17 @@ BARRALES
 
 {
   name: "Soporte para caño curvo con prolongador",
-  category: "barrales",
-  image: "/images/products/soportes/soporte_cano_curvo_prolongador_blanco.jpg",
+  category: "baño",
+  image: "/images/products/soportes/baño/soporte_cano_curvo_prolongador_blanco.jpg",
   featured: false,
   colors: [
-    { name: "pintado", image: "/images/products/soportes/soporte_cano_curvo_prolongador_blanco.jpg" },
+    { name: "pintado", image: "/images/products/soportes/baño/soporte_cano_curvo_prolongador_blanco.jpg" },
     { name: "pulido", image: "https://placehold.co/600x400" }
   ],
   sizes: [],
   dimensions: null,
   description: ["Incluye prolongador", "Compatible con caños curvos"]
 },
-
-/* ======================
-BAÑO
-====================== */
 
 {
   name: "Protector para cortina de baño",
@@ -304,8 +416,7 @@ BAÑO
     { name: "beige", image: "/images/products/alfombras/alfombra_piedra_xl_pleno_beige.jpg" },
     { name: "negro", image: "/images/products/alfombras/alfombra_piedra_xl_pleno_negro.jpg" },
     { name: "azul", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_azul.jpg" },
-    { name: "cristal", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_cristal.jpg" },
-    { name: "fucsia", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_fucsia.jpg" }
+    { name: "cristal", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_cristal.jpg" }
   ],
   sizes: ["40 x 75 cm"],
   dimensions: null,
@@ -359,34 +470,64 @@ ORGANIZADORES
 {
   name: "Repisas organizadoras",
   category: "organizadores",
-  image: "/images/products/organizadores/repisa_simple_chica.jpg",
+  image: "/images/products/repisas/Repisa-Simple-gris.jpg",
   featured: false,
-  colors: [{ name: "blanco", image: "/images/products/organizadores/repisa_simple_chica.jpg" }],
-  sizes: ["Simple chica", "Doble chica", "Triple chica", "Porta rollo chica", "Simple grande", "Doble grande", "Triple grande", "Porta rollo grande"],
+  colors: [],
+  availableColors: ["Gris", "Blanco"],
+  sizes: ["Chico", "Grande"],
+  models: ["Simple", "Doble", "Triple"],
+  variants: [
+    { size: "Chico", model: "Simple", image: "/images/products/repisas/Repisa-Simple-gris.jpg" },
+    { size: "Chico", model: "Doble", image: "/images/products/repisas/Repisa-Doble-gris.jpg" },
+    { size: "Chico", model: "Triple", image: "/images/products/repisas/Repisa-Triple-gris.jpg" },
+    { size: "Grande", model: "Simple", image: "/images/products/repisas/Repisa-Simple-gris.jpg" },
+    { size: "Grande", model: "Doble", image: "/images/products/repisas/Repisa-Doble-gris.jpg" },
+    { size: "Grande", model: "Triple", image: "/images/products/repisas/Repisa-Triple-gris.jpg" }
+  ],
   dimensions: null,
-  description: ["Plastificado blanco", "Varios modelos"]
+  description: ["Modelos simple, doble y triple", "Disponible en gris y blanco"]
 },
 
 {
   name: "Esquineros organizadores",
   category: "organizadores",
-  image: "https://placehold.co/600x400",
+  image: "/images/products/esquineros/Esquinero-Chico-Simple-gris.jpg",
   featured: false,
-  colors: [{ name: "blanco", image: "https://placehold.co/600x400" }],
-  sizes: ["Simple chico", "Simple grande", "Doble", "Triple chico", "Triple grande"],
+  colors: [],
+  availableColors: ["Gris", "Blanco"],
+  sizes: ["Chico", "Grande"],
+  models: ["Simple", "2 estantes", "3 estantes"],
+  variants: [
+    { size: "Chico", model: "Simple", image: "/images/products/esquineros/Esquinero-Chico-Simple-gris.jpg" },
+    { size: "Chico", model: "2 estantes", image: "/images/products/esquineros/Esquinero-Chico-Doble-gris.jpg" },
+    { size: "Chico", model: "3 estantes", image: "/images/products/esquineros/Esquinero-Chico-Triple-gris.jpg" },
+    { size: "Grande", model: "Simple", image: "/images/products/esquineros/Esquinero-Chico-Simple-gris.jpg" },
+    { size: "Grande", model: "2 estantes", image: "/images/products/esquineros/Esquinero-Chico-Doble-gris.jpg" },
+    { size: "Grande", model: "3 estantes", image: "/images/products/esquineros/Esquinero-Chico-Triple-gris.jpg" }
+  ],
   dimensions: null,
-  description: ["Diseño para esquina", "Ahorra espacio"]
+  description: ["Modelos simple, de 2 y de 3 estantes", "Disponible en gris y blanco"]
 },
 
 {
   name: "Organizadores para ducha",
   category: "organizadores",
-  image: "/images/products/organizadores/organizador_ducha_simple.jpg",
+  image: "/images/products/organizadores/organizador-simple-gris.jpg",
   featured: false,
-  colors: [{ name: "blanco", image: "/images/products/organizadores/organizador_ducha_simple.jpg" }],
-  sizes: ["Simple chico", "Simple grande", "Doble chico", "Doble grande", "Jabonera grande"],
+  colors: [],
+  availableColors: ["Gris", "Blanco"],
+  sizes: ["Chico", "Grande"],
+  models: ["Simple", "Doble", "Doble con jabonera"],
+  variants: [
+    { size: "Chico", model: "Simple", image: "/images/products/organizadores/organizador-simple-gris.jpg" },
+    { size: "Chico", model: "Doble", image: "/images/products/organizadores/organizador-doble-gris.jpg" },
+    { size: "Chico", model: "Doble con jabonera", image: "/images/products/organizadores/organizador-doble-con-jabonera-gris.jpg" },
+    { size: "Grande", model: "Simple", image: "/images/products/organizadores/organizador-simple-gris.jpg" },
+    { size: "Grande", model: "Doble", image: "/images/products/organizadores/organizador-doble-gris.jpg" },
+    { size: "Grande", model: "Doble con jabonera", image: "/images/products/organizadores/organizador-doble-con-jabonera-gris.jpg" }
+  ],
   dimensions: null,
-  description: ["Especial para ducha", "Resistente a la humedad"]
+  description: ["Modelos simple, doble y doble con jabonera", "Disponible en gris y blanco"]
 },
 
 /* ======================
@@ -445,9 +586,10 @@ ACCESORIOS
 ====================== */
 
 {
-  name: "Ganchos para cortinas",
+  name: "Corredera para riel",
   category: "accesorios",
   image: "/images/products/rieles/corredera_simple.jpg",
+  visible: false,
   featured: false,
   colors: [],
   sizes: ["Pitón de hierro", "Ruflete plástico", "Ruflete de hierro", "Pitón plástico", "Inglés", "Alfiler"],

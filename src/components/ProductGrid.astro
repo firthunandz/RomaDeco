@@ -7,7 +7,7 @@ import ProductCard from "./ProductCard.astro";
   <div class="content-container">
   <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-7 xl:grid-cols-3 2xl:grid-cols-4" id="product-container">
     {
-      products.map(product => (
+      products.filter(product => product.visible !== false).map(product => (
         <div class="product-item" data-category={product.category.toLowerCase()}>
           <ProductCard product={product}/>
         </div>

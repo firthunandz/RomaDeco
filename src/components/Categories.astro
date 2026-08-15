@@ -1,7 +1,9 @@
 ---
 import { products } from "../data/products";
 
-const categories = ["todos", ...new Set(products.map(p => p.category.toLowerCase()))];
+const availableCategories = new Set(products.filter(product => product.visible !== false).map(product => product.category.toLowerCase()));
+const categoryOrder = ["rieles", "barrales", "baño", "organizadores", "hogar", "accesorios"];
+const categories = ["todos", ...categoryOrder.filter(category => availableCategories.has(category))];
 const displayNames: Record<string, string> = {
   todos: "Todos",
   baño: "Baño",
