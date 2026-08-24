@@ -7,12 +7,22 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title?: string;
   description?: string;
+  canonicalPath?: string;
 }
 
 const {
   title = "RomaCORT | Rieles y accesorios para el hogar",
-  description = "RomaCORT: rieles para cortinas, barrales y accesorios de calidad para el hogar.",
+  description = "RomaCORT ofrece rieles y barrales para cortinas, cortinas de baño y accesorios funcionales para el hogar.",
+  canonicalPath,
 } = Astro.props;
+
+const socialImagePath = "/images/brand/romacortopengraph.jpeg";
+const canonicalUrl = Astro.site
+  ? new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href
+  : canonicalPath ?? Astro.url.pathname;
+const socialImageUrl = Astro.site
+  ? new URL(socialImagePath, Astro.site).href
+  : socialImagePath;
 ---
 
 <!DOCTYPE html>
@@ -21,10 +31,28 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <meta
-    name="description"
-    content={description}
-    />
+    <meta name="description" content={description} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" type="image/x-icon" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="RomaCORT" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+
     <meta name="theme-color" content="#f9dcc4" />
   </head>
 

@@ -116,7 +116,7 @@ const getHex = (colorName: string) => {
           </div>
         ))}
         <p class="variant-reference mt-2 text-[11px] leading-snug text-text-soft" hidden={!firstVariant.referenceImage}>Foto de referencia con modelos variados.</p>
-        <script type="application/json" data-variants set:html={JSON.stringify(product.variants)}></script>
+        <div hidden data-variants={JSON.stringify(product.variants)}></div>
       </div>
     ) : product.description.length > 0 && (
       <ul class="text-sm leading-relaxed text-text-soft mb-5 space-y-1.5">
@@ -148,15 +148,15 @@ const getHex = (colorName: string) => {
   function setupVariantCards() {
     document.querySelectorAll<HTMLElement>("[data-variant-card='true']").forEach(card => {
       if (card.dataset.initialized === "true") return;
-      const data = card.querySelector<HTMLScriptElement>("[data-variants]");
+      const data = card.querySelector<HTMLElement>("[data-variants]");
       const image = card.querySelector<HTMLImageElement>(".product-card-image");
       const label = card.querySelector<HTMLElement>(".variant-label");
       const reference = card.querySelector<HTMLElement>(".variant-reference");
       const sizeButtons = Array.from(card.querySelectorAll<HTMLButtonElement>(".variant-size"));
       const modelButtons = Array.from(card.querySelectorAll<HTMLButtonElement>(".variant-model"));
-      if (!data?.textContent || !image || !label) return;
+      if (!data?.dataset.variants || !image || !label) return;
 
-      const variants = JSON.parse(data.textContent) as Array<{ size?: string; model?: string; label?: string; image: string; referenceImage?: boolean }>;
+      const variants = JSON.parse(data.dataset.variants) as Array<{ size?: string; model?: string; label?: string; image: string; referenceImage?: boolean }>;
       let currentSize = variants[0]?.size;
       let currentModel = variants[0]?.label || variants[0]?.model;
       card.dataset.initialized = "true";
