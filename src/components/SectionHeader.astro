@@ -1,5 +1,6 @@
 ---
 interface Props {
+  id?: string;
   kicker?: string;
   title: string;
   description?: string;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const {
+  id,
   kicker,
   title,
   description,
@@ -19,6 +21,6 @@ const Heading = headingLevel;
 
 <header class:list={["section-header", align === "left" ? "text-left" : "text-center mx-auto"]}>
   {kicker && <p class:list={["section-kicker", align === "left" && "!text-left"]}>{kicker}</p>}
-  <Heading class="section-title">{title}</Heading>
+  <Heading id={id} class="section-title">{title}</Heading>
   {description && <p class="section-copy">{description}</p>}
 </header>

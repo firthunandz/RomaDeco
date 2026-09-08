@@ -1,0 +1,94 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+const varietyImages = [
+  { src: "/images/products/alfombras/alfombra-shaggy-surtido.jpg", alt: "Alfombras Shaggy en distintos colores", width: 4096, height: 3072 },
+  { src: "/images/products/caño78/barral78-negro-muestra.jpeg", alt: "Muestra de barral 7/8 en color negro", width: 3840, height: 2160 },
+  { src: "/images/products/caño78/kit-78-varios-blanco.jpg", alt: "Kit de barral 7/8 y accesorios en color blanco", width: 4096, height: 3072 },
+  { src: "/images/products/caño78/kit-78-varios-negro.jpg", alt: "Kit de barral 7/8 y accesorios en color negro", width: 4096, height: 3072 },
+  { src: "/images/products/caño78/kit-78-varios-plata.jpg", alt: "Kit de barral 7/8 y accesorios en color plata", width: 4096, height: 3072 },
+  { src: "/images/products/caño78/kit78plata.jpg", alt: "Barral 7/8 color plata con soportes y terminales", width: 1200, height: 1600 },
+  { src: "/images/products/soportes/baño/extensible-varios.jpg", alt: "Barrales extensibles de baño en varios modelos y terminaciones", width: 4096, height: 993 },
+];
+---
+
+<section class="border-b border-blush/25 bg-seashell" aria-labelledby="variety-title">
+  <div class="content-container px-5 py-16 sm:px-6 sm:py-20 xl:px-8">
+    <div class="mb-8 sm:mb-10">
+      <SectionHeader
+        kicker="Modelos y terminaciones"
+        title="Variedad para tu negocio"
+        description="Más colores, alternativas y soluciones para comercios, con precio directo de fábrica."
+        id="variety-title"
+      />
+    </div>
+
+    <div class="variety-grid" role="list" aria-label="Variedad de productos RomaCORT">
+      {varietyImages.map(item => (
+        <figure class="variety-item" role="listitem">
+          <img
+            src={item.src}
+            alt={item.alt}
+            width={item.width}
+            height={item.height}
+            class="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.025]"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .variety-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 7rem;
+    gap: 0.625rem;
+  }
+
+  .variety-item {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--powder-blush) 45%, transparent);
+    border-radius: 1rem;
+    background: white;
+    box-shadow: 0 8px 24px rgba(107, 91, 87, 0.08);
+  }
+
+  .variety-item:first-child {
+    grid-column: span 2;
+  }
+
+  @media (min-width: 640px) {
+    .variety-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 9rem;
+      gap: 0.875rem;
+    }
+
+    .variety-item:first-child {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .variety-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(2, 10rem);
+      grid-auto-rows: 10rem;
+      gap: 1rem;
+    }
+
+    .variety-item {
+      grid-column: span 3;
+    }
+
+    .variety-item:first-child {
+      grid-column: span 3;
+      grid-row: span 2;
+    }
+  }
+</style>

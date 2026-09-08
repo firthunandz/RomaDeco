@@ -37,7 +37,7 @@ RIELES
   colors: [],
   sizes: ["1 m", "1.2 m", "1.4 m", "1.6 m", "1.8 m", "2 m", "2.2 m", "2.4 m", "2.6 m", "2.8 m", "3 m", "3.2 m", "3.4 m", "3.6 m", "3.8 m", "4 m"],
   dimensions: null,
-  description: ["Sistema de riel tipo europeo", "Disponible de 1 a 4 metros de a 20 cm"]
+  description: ["Sistema de riel tipo europeo", "Disponible de 1 a 4 metros de a 20 cm", "Incluye bastón"]
 },
 
 {
@@ -53,7 +53,7 @@ RIELES
   colors: [],
   sizes: ["1 m", "1.2 m", "1.4 m", "1.6 m", "1.8 m", "2 m", "2.2 m", "2.4 m", "2.6 m", "2.8 m", "3 m", "3.2 m", "3.4 m", "3.6 m", "3.8 m", "4 m"],
   dimensions: null,
-  description: ["Modelo reforzado", "Incluye corredera giratoria", "Disponible de 1 a 4 metros de a 20 cm"]
+  description: ["Modelo reforzado", "Incluye corredera giratoria", "Disponible de 1 a 4 metros de a 20 cm", "Con o sin bastón"]
 },
 
 {
@@ -164,7 +164,7 @@ BARRALES
 },
 
 {
-  name: "Soporte simple de hierro",
+  name: "Soporte de hierro para pared",
   category: "barrales",
   image: "/images/products/soportes/hierro/soporte-hierro-simple.jpg",
   featured: false,
@@ -172,7 +172,19 @@ BARRALES
   availableColors: ironProductDetails.availableColors,
   sizes: [],
   dimensions: null,
-  description: ["Soporte simple para barral de hierro 7/8"]
+  description: ["Soporte para instalar barrales de hierro 7/8 en pared"]
+},
+
+{
+  name: "Soporte de hierro para techo",
+  category: "barrales",
+  image: "/images/products/soportes/hierro/soporte-hierro-techo.jpeg",
+  featured: false,
+  colors: [],
+  availableColors: ironProductDetails.availableColors,
+  sizes: [],
+  dimensions: null,
+  description: ["Soporte para instalar barrales de hierro 7/8 desde el techo"]
 },
 
 {
@@ -309,10 +321,17 @@ BAÑO
   category: "baño",
   image: "/images/products/protectores/protector_70mc_blanco.jpg",
   featured: false,
+  media: [
+    { type: "image", src: "/images/products/protectores/protector_70mc_blanco.jpg", alt: "Protector para cortina de baño de 70 micrones, color blanco" },
+    { type: "image", src: "/images/products/protectores/protector_70mc_beige.jpg", alt: "Protector para cortina de baño de 70 micrones, color beige" },
+    { type: "image", src: "/images/products/protectores/protector_70mc_transp.jpg", alt: "Protector para cortina de baño de 70 micrones, cristal" },
+    { type: "image", src: "/images/products/protectores/protector-70mc-negro.jpg", alt: "Protector para cortina de baño de 70 micrones, color negro" }
+  ],
   colors: [
     { name: "blanco", image: "/images/products/protectores/protector_70mc_blanco.jpg" },
     { name: "beige", image: "/images/products/protectores/protector_70mc_beige.jpg" },
-    { name: "cristal", image: "/images/products/protectores/protector_70mc_transp.jpg" }
+    { name: "cristal", image: "/images/products/protectores/protector_70mc_transp.jpg" },
+    { name: "negro", image: "/images/products/protectores/protector-70mc-negro.jpg" }
   ],
   sizes: ["1.8 x 1.8 m"],
   dimensions: null,
@@ -411,12 +430,21 @@ BAÑO
   category: "baño",
   image: "/images/products/alfombras/alfombra_piedra_xl_pleno_blanco.jpg",
   featured: false,
+  media: [
+    { type: "image", src: "/images/products/alfombras/alfombra_piedra_xl_pleno_blanco.jpg", alt: "Alfombra piedra XL, color blanco" },
+    { type: "image", src: "/images/products/alfombras/alfombra_piedra_xl_pleno_beige.jpg", alt: "Alfombra piedra XL, color beige" },
+    { type: "image", src: "/images/products/alfombras/alfombra_piedra_xl_pleno_negro.jpg", alt: "Alfombra piedra XL, color negro" },
+    { type: "image", src: "/images/products/alfombras/alfombra_piedra_xl_taslucido_azul.jpg", alt: "Alfombra piedra XL translúcida, color azul" },
+    { type: "image", src: "/images/products/alfombras/alfombra_piedra_xl_taslucido_cristal.jpg", alt: "Alfombra piedra XL translúcida, cristal" },
+    { type: "image", src: "/images/products/alfombras/alfombra_piedra_fume.jpg", alt: "Alfombra piedra XL, color fumé" }
+  ],
   colors: [
     { name: "blanco", image: "/images/products/alfombras/alfombra_piedra_xl_pleno_blanco.jpg" },
     { name: "beige", image: "/images/products/alfombras/alfombra_piedra_xl_pleno_beige.jpg" },
     { name: "negro", image: "/images/products/alfombras/alfombra_piedra_xl_pleno_negro.jpg" },
     { name: "azul", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_azul.jpg" },
-    { name: "cristal", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_cristal.jpg" }
+    { name: "cristal", image: "/images/products/alfombras/alfombra_piedra_xl_taslucido_cristal.jpg" },
+    { name: "fumé", image: "/images/products/alfombras/alfombra_piedra_fume.jpg" }
   ],
   sizes: ["40 x 75 cm"],
   dimensions: null,

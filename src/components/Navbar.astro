@@ -1,13 +1,18 @@
+---
+import { getWhatsAppUrl } from "../utils/whatsapp";
+---
+
 <nav class="relative z-30 bg-petal/95 border-b border-blush/40 shadow-sm backdrop-blur-sm" aria-label="Navegación principal">
   <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 sm:px-6 py-4">
-    <a href="/" class="shrink-0 transition-opacity duration-200 hover:opacity-70" aria-label="RomaCORT, inicio">
+    <a href="/" class="flex shrink-0 items-center gap-2.5 transition-opacity duration-200 hover:opacity-70 sm:gap-3" aria-label="RomaCORT, inicio">
       <img
-        src="/images/brand/romacortlogo.jpeg"
-        alt="RomaCORT"
-        width="1200"
-        height="900"
-        class="block h-12 w-auto object-contain sm:h-14"
+        src="/favicon.svg"
+        alt=""
+        width="512"
+        height="512"
+        class="block size-9 shrink-0 object-contain sm:size-10"
       />
+      <span class="text-xl font-extrabold tracking-[-0.035em] text-text sm:text-2xl">RomaCORT</span>
     </a>
 
     <ul class="order-3 flex w-full items-center justify-between border-t border-blush/30 pt-3 text-xs font-semibold sm:justify-center sm:gap-8 md:order-none md:w-auto md:border-0 md:pt-0 md:text-sm">
@@ -21,7 +26,7 @@
     </ul>
 
     <a
-      href="https://wa.me/549XXXXXXXXXX"
+      href={getWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
       class="btn btn-whatsapp !px-4 !py-2.5 sm:!px-5"

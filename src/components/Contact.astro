@@ -1,3 +1,8 @@
+---
+import { CONTACT } from "../config/contact";
+import { getWhatsAppUrl } from "../utils/whatsapp";
+---
+
 <section id="contacto" class="section-space bg-seashell scroll-mt-20">
   <div class="relative overflow-hidden max-w-6xl mx-auto rounded-3xl border border-blush/50 bg-petal px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14 xl:px-16 shadow-[0_18px_50px_rgba(107,91,87,0.14)]">
     <div class="absolute -right-16 -top-20 size-64 rounded-full bg-blush/30 blur-3xl" aria-hidden="true"></div>
@@ -9,7 +14,7 @@
           Contanos qué estás buscando y te ayudamos a elegir la mejor opción para tu negocio.
         </p>
         <a
-          href="https://wa.me/549XXXXXXXXXX"
+          href={getWhatsAppUrl()}
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-whatsapp !py-3.5"
@@ -22,13 +27,13 @@
       <address class="not-italic rounded-2xl border border-white/70 bg-white/60 p-5 sm:p-6 shadow-sm backdrop-blur-sm">
         <p class="text-xs font-extrabold uppercase tracking-[0.15em] text-accent mb-4">También podés contactarnos</p>
         <div class="space-y-4 text-sm">
-          <a href="tel:+5411XXXXXXXX" class="contact-link">
+          <a href={`tel:+${CONTACT.whatsapp.number}`} class="contact-link">
             <span class="contact-icon" aria-hidden="true">☎</span>
-            <span><strong class="block text-text">Teléfono</strong>11 XXXX XXXX</span>
+            <span><strong class="block text-text">Teléfono</strong>{CONTACT.whatsapp.display}</span>
           </a>
-          <a href="mailto:contacto@romacort.com" class="contact-link">
+          <a href={`mailto:${CONTACT.email}`} class="contact-link">
             <span class="contact-icon" aria-hidden="true">@</span>
-            <span><strong class="block text-text">Email</strong>contacto@romacort.com</span>
+            <span><strong class="block text-text">Email</strong>{CONTACT.email}</span>
           </a>
           <p class="contact-link">
             <span class="contact-icon" aria-hidden="true">⌖</span>

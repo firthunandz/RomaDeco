@@ -1,3 +1,7 @@
+---
+import { getWhatsAppUrl } from "../utils/whatsapp";
+---
+
 <section id="inicio" class="relative overflow-hidden bg-linear-to-b from-almond to-seashell border-b border-blush/25">
   <div class="absolute -top-24 -right-24 size-80 rounded-full bg-blush/20 blur-3xl" aria-hidden="true"></div>
   <div class="absolute -bottom-32 -left-20 size-72 rounded-full bg-peach/25 blur-3xl" aria-hidden="true"></div>
@@ -17,7 +21,7 @@
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
       <a
-        href="https://wa.me/549XXXXXXXXXX"
+        href={getWhatsAppUrl()}
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-whatsapp w-full !px-7 !py-3.5 sm:w-auto"

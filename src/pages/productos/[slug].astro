@@ -3,6 +3,7 @@ import MainLayout from "../../layouts/MainLayout.astro";
 import ProductGallery from "../../components/ProductGallery.astro";
 import { products } from "../../data/products";
 import { getProductSlug } from "../../utils/productSlug";
+import { getWhatsAppProductUrl } from "../../utils/whatsapp";
 
 export function getStaticPaths() {
   return products.filter(product => product.visible !== false).map(product => ({
@@ -62,7 +63,7 @@ const slug = getProductSlug(product.name);
           )}
 
           <a
-            href="https://wa.me/549XXXXXXXXXX"
+            href={getWhatsAppProductUrl(product.name)}
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-whatsapp !py-3.5"
