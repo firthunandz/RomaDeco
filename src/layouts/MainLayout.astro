@@ -3,6 +3,7 @@ import "/src/styles/global.css";
 
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import { CONTACT } from "../config/contact";
 
 interface Props {
   title?: string;
@@ -11,18 +12,28 @@ interface Props {
 }
 
 const {
-  title = "RomaCORT | Cortinas y rieles a precio de fábrica",
-  description = "Cortinas, rieles y accesorios a precio de fábrica para comercios, instaladores, revendedores y profesionales.",
+  title = "RomaCORT | Rieles y accesorios para cortinas por mayor",
+  description = "Rieles, barrales y accesorios para cortinas por mayor. Venta a comercios, instaladores y revendedores con precio directo de fábrica.",
   canonicalPath,
 } = Astro.props;
 
 const socialImagePath = "/images/brand/romacortopengraph.jpeg";
-const canonicalUrl = Astro.site
-  ? new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href
-  : canonicalPath ?? Astro.url.pathname;
-const socialImageUrl = Astro.site
-  ? new URL(socialImagePath, Astro.site).href
-  : socialImagePath;
+const siteUrl = Astro.site ?? new URL("https://romacort.com");
+const requestedCanonicalPath = canonicalPath ?? Astro.url.pathname;
+const normalizedCanonicalPath = requestedCanonicalPath === "/" || requestedCanonicalPath.endsWith("/")
+  ? requestedCanonicalPath
+  : `${requestedCanonicalPath}/`;
+const canonicalUrl = new URL(normalizedCanonicalPath, siteUrl).href;
+const socialImageUrl = new URL(socialImagePath, siteUrl).href;
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "RomaCORT",
+  url: new URL("/", siteUrl).href,
+  logo: new URL("/images/brand/romacortlogo.jpeg", siteUrl).href,
+  email: CONTACT.email,
+  telephone: `+${CONTACT.whatsapp.number}`,
+};
 ---
 
 <!DOCTYPE html>
@@ -52,6 +63,8 @@ const socialImageUrl = Astro.site
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
 
     <meta name="theme-color" content="#f9dcc4" />
   </head>

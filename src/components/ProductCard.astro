@@ -81,9 +81,9 @@ const getHex = (colorName: string) => {
 
   <div class="flex flex-1 flex-col p-5 sm:p-6">
     <span class="text-[10px] uppercase tracking-[0.16em] text-accent font-extrabold mb-2 block">{product.category}</span>
-    <h3 class="font-bold text-lg leading-snug mb-3 transition-colors duration-200 group-hover:text-accent">
+    <h2 class="font-bold text-lg leading-snug mb-3 transition-colors duration-200 group-hover:text-accent">
       <a href={productHref} class="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">{product.name}</a>
-    </h3>
+    </h2>
 
     {hasVariants && firstVariant ? (
       <div class="mb-4" data-variant-selector>

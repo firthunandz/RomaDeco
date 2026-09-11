@@ -20,13 +20,16 @@ const colorMedia = product.colors?.filter(color => color.image).map(color => ({
 })) || [];
 const media = product.media || (colorMedia.length > 0
   ? colorMedia
-  : [{ type: "image" as const, src: product.image, alt: `Vista de ${product.name}` }]);
+  : [{ type: "image" as const, src: product.image, alt: product.imageAlt || `Vista de ${product.name}` }]);
 const slug = getProductSlug(product.name);
+const pageTitle = product.seoTitle || `${product.name} | RomaCORT`;
+const pageDescription = product.seoDescription || `${product.name}: ${product.description[0] || "producto disponible en RomaCORT"}.`;
 ---
 
 <MainLayout
-  title={`${product.name} | RomaCORT`}
-  description={`${product.name}: ${product.description[0] || "producto disponible en RomaCORT"}.`}
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath={`/productos/${slug}/`}
 >
   <section class="section-space bg-seashell">
     <div class="content-container">
@@ -44,6 +47,10 @@ const slug = getProductSlug(product.name);
         <div class="lg:py-5">
           <p class="section-kicker !text-left">{product.category}</p>
           <h1 class="mb-5 text-3xl font-extrabold leading-tight tracking-[-0.025em] sm:text-4xl lg:text-5xl">{product.name}</h1>
+
+          {product.intro && (
+            <p class="mb-7 leading-relaxed text-text-soft">{product.intro}</p>
+          )}
 
           {product.description.length > 0 && (
             <ul class="mb-7 space-y-3 text-text-soft">

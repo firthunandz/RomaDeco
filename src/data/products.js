@@ -22,17 +22,21 @@ RIELES
 },
 
 {
-  name: "Riel europeo estándar",
+  name: "Riel Europeo Estándar",
   category: "rieles",
   image: "/images/products/rieles/riel_europeo_blanco.jpeg",
+  imageAlt: "Riel europeo estándar blanco para cortinas",
+  seoTitle: "Riel Europeo Estándar para Cortinas | RomaCORT",
+  seoDescription: "Riel europeo estándar para cortinas, disponible en distintas medidas. Consultá opciones y venta mayorista en RomaCORT.",
+  intro: "El Riel Europeo Estándar es un sistema para cortinas disponible en medidas de 1 a 4 metros, con opciones cada 20 cm. Incluye bastón y RomaCORT lo ofrece con venta mayorista para comercios, instaladores y revendedores.",
   featured: true,
   media: [
-    { type: "image", src: "/images/products/rieles/riel_europeo_blanco.jpeg", alt: "Riel europeo estándar completo" },
-    { type: "image", src: "/images/products/rieles/riel_europeo_blanco2.jpeg", alt: "Vista del perfil del riel europeo estándar" },
-    { type: "image", src: "/images/products/rieles/riel_europeo_blanco3.jpeg", alt: "Detalle del riel europeo estándar" },
-    { type: "image", src: "/images/products/rieles/riel_europeo_blanco4.jpeg", alt: "Primer plano del riel europeo estándar" },
-    { type: "image", src: "/images/products/rieles/riel_europeo_correderas_blanco.jpeg", alt: "Correderas del riel europeo estándar" },
-    { type: "image", src: "/images/products/rieles/riel_europeo_correderas_blanco2.jpeg", alt: "Accesorios del riel europeo estándar" }
+    { type: "image", src: "/images/products/rieles/riel_europeo_blanco.jpeg", alt: "Riel europeo estándar blanco para cortinas" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_blanco2.jpeg", alt: "Perfil de riel europeo estándar blanco para cortinas" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_blanco3.jpeg", alt: "Detalle lateral del riel europeo estándar blanco para cortinas" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_blanco4.jpeg", alt: "Primer plano del riel europeo estándar blanco para cortinas" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_correderas_blanco.jpeg", alt: "Correderas blancas para riel europeo estándar de cortinas" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_correderas_blanco2.jpeg", alt: "Accesorios blancos para riel europeo estándar de cortinas" }
   ],
   colors: [],
   sizes: ["1 m", "1.2 m", "1.4 m", "1.6 m", "1.8 m", "2 m", "2.2 m", "2.4 m", "2.6 m", "2.8 m", "3 m", "3.2 m", "3.4 m", "3.6 m", "3.8 m", "4 m"],
@@ -41,14 +45,18 @@ RIELES
 },
 
 {
-  name: "Riel europeo reforzado",
+  name: "Riel Europeo Reforzado",
   category: "rieles",
   image: "/images/products/rieles/riel_europeo_reforzado.jpeg",
+  imageAlt: "Riel europeo reforzado blanco para cortinas",
+  seoTitle: "Riel Europeo Reforzado para Cortinas | RomaCORT",
+  seoDescription: "Riel europeo reforzado para cortinas. Conocé medidas, características y opciones de venta mayorista de RomaCORT.",
+  intro: "El Riel Europeo Reforzado es un riel para cortinas disponible en medidas de 1 a 4 metros, con opciones cada 20 cm. Incluye corredera giratoria, se ofrece con o sin bastón y está disponible para venta mayorista.",
   featured: true,
   media: [
-    { type: "image", src: "/images/products/rieles/riel_europeo_reforzado.jpeg", alt: "Riel europeo reforzado completo" },
-    { type: "image", src: "/images/products/rieles/riel_europeo_reforzado_correderas.jpeg", alt: "Correderas del riel europeo reforzado" },
-    { type: "image", src: "/images/products/rieles/riel_europeo_reforzado_correderas2.jpeg", alt: "Detalle de accesorios del riel europeo reforzado" }
+    { type: "image", src: "/images/products/rieles/riel_europeo_reforzado.jpeg", alt: "Riel europeo reforzado blanco para cortinas" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_reforzado_correderas.jpeg", alt: "Correderas para riel europeo reforzado de cortinas" },
+    { type: "image", src: "/images/products/rieles/riel_europeo_reforzado_correderas2.jpeg", alt: "Detalle de accesorios para riel europeo reforzado de cortinas" }
   ],
   colors: [],
   sizes: ["1 m", "1.2 m", "1.4 m", "1.6 m", "1.8 m", "2 m", "2.2 m", "2.4 m", "2.6 m", "2.8 m", "3 m", "3.2 m", "3.4 m", "3.6 m", "3.8 m", "4 m"],
