@@ -4,6 +4,7 @@ import ProductGallery from "../../components/ProductGallery.astro";
 import { products } from "../../data/products";
 import { getProductSlug } from "../../utils/productSlug";
 import { getWhatsAppProductUrl } from "../../utils/whatsapp";
+import WhatsAppIcon from "../../components/WhatsAppIcon.astro";
 
 export function getStaticPaths() {
   return products.filter(product => product.visible !== false).map(product => ({
@@ -75,7 +76,7 @@ const pageDescription = product.seoDescription || `${product.name}: ${product.de
             rel="noopener noreferrer"
             class="btn btn-whatsapp !py-3.5"
           >
-            <span class="text-lg leading-none" aria-hidden="true">●</span>
+            <WhatsAppIcon />
             Consultar por WhatsApp
           </a>
         </div>

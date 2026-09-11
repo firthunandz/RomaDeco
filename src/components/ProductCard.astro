@@ -125,7 +125,7 @@ const getHex = (colorName: string) => {
     )}
 
     {hasStructuredInfo && (
-      <dl class="mt-auto space-y-1 text-xs leading-relaxed text-text-soft">
+      <dl class="mt-4 space-y-1 text-xs leading-relaxed text-text-soft">
         {hasVariants && displaySizes.length > 0 && <div><dt class="inline font-bold text-text">{variantSizes.length > 0 ? "Tamaños disponibles:" : "Medidas disponibles:"}</dt> <dd class="inline">{formatList(displaySizes)}</dd></div>}
         {product.availableColors && <div><dt class="inline font-bold text-text">Colores disponibles:</dt> <dd class="inline">{formatList(product.availableColors)}</dd></div>}
         {product.includes && <div><dt class="inline font-bold text-text">Incluye:</dt> <dd class="inline">{formatList(product.includes).toLowerCase()}</dd></div>}
@@ -134,13 +134,22 @@ const getHex = (colorName: string) => {
     )}
 
     {hasColors && (
-      <div class="mt-auto">
+      <div class="mt-4">
         <p class="mb-2 text-[11px] font-bold uppercase tracking-wider text-text-soft">Colores disponibles</p>
         <div class="flex flex-wrap gap-2" aria-label={`Colores disponibles para ${product.name}`}>
           {product.colors!.map(color => <span class="size-6 rounded-full" title={color.name} aria-label={color.name} role="img" style={`background-color: ${getHex(color.name)}; border: 2px solid white; box-shadow: 0 0 0 1px rgba(58,46,43,0.16);`}></span>)}
         </div>
       </div>
     )}
+
+    <a
+      href={productHref}
+      class="mt-auto inline-flex items-center gap-1.5 self-start rounded-sm pt-5 text-sm font-extrabold text-accent transition-colors duration-200 hover:text-text focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
+      aria-label={`Ver detalles de ${product.name}`}
+    >
+      Ver detalles
+      <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+    </a>
   </div>
 </article>
 

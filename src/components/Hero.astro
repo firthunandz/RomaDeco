@@ -1,5 +1,6 @@
 ---
 import { getWhatsAppUrl } from "../utils/whatsapp";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
 ---
 
 <section id="inicio" class="relative overflow-hidden bg-linear-to-b from-almond to-seashell border-b border-blush/25">
@@ -26,7 +27,8 @@ import { getWhatsAppUrl } from "../utils/whatsapp";
         rel="noopener noreferrer"
         class="btn btn-whatsapp w-full !px-7 !py-3.5 sm:w-auto"
       >
-        Consultar por WhatsApp <span aria-hidden="true">→</span>
+        <WhatsAppIcon />
+        Consultar por WhatsApp
       </a>
       <a
         href="/productos"

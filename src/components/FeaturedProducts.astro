@@ -4,6 +4,7 @@ import ProductGallery from "./ProductGallery.astro";
 import SectionHeader from "./SectionHeader.astro";
 import { getProductSlug } from "../utils/productSlug";
 import { getWhatsAppProductUrl } from "../utils/whatsapp";
+import WhatsAppIcon from "./WhatsAppIcon.astro";
 
 const featured = products.filter(p => p.featured);
 ---
@@ -44,6 +45,10 @@ const featured = products.filter(p => p.featured);
                   <li class="flex gap-2.5"><span class="text-accent font-bold" aria-hidden="true">✓</span><span>{item}</span></li>
                 ))}
               </ul>
+              <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-extrabold text-accent">
+                Ver detalles
+                <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">→</span>
+              </span>
             </a>
             <a
               href={getWhatsAppProductUrl(product.name)}
@@ -52,7 +57,7 @@ const featured = products.filter(p => p.featured);
               class="btn btn-whatsapp mt-6 w-full !px-5 !py-3 sm:w-auto sm:self-start"
               aria-label={`Consultar por WhatsApp sobre ${product.name}`}
             >
-              <span class="text-base leading-none" aria-hidden="true">●</span>
+              <WhatsAppIcon />
               Consultar por WhatsApp
             </a>
           </div>
